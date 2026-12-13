@@ -644,6 +644,46 @@
     .sbar .sb { height:.7rem; background:rgba(255,255,255,.07); } .sbar .sb i { display:block; height:100%; background:linear-gradient(90deg,#2a8fd6,#4fd8ff); }
     .sbar .sv small, .sbar .sl small { color:#8ea3bd; }
     .rarity { display:flex; align-items:center; gap:.8rem; } .rarity input { flex:1; accent-color:var(--accent); height:2rem; } .rarity span { font-size:.85rem; color:#8ea3bd; white-space:nowrap; }
+
+    /* ===== tablette et tactile : portrait iPad ===== */
+    html { -webkit-text-size-adjust:100%; }
+    button, a, label.btn, select, .tab-btn, .qty-btn { touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+    .menu-toggle { display:none; }
+    @media (max-width:1100px) {
+      header { position:static; padding:.55rem .9rem; gap:.5rem; }
+      .brand { width:100%; flex-wrap:wrap; gap:.5rem; }
+      .brand h1 { font-size:1.15rem; }
+      .menu-toggle { display:inline-flex; margin-left:auto; min-height:42px; padding:.4rem .9rem; }
+      .header-actions { display:none; width:100%; flex-wrap:wrap; gap:.5rem; }
+      header.open .header-actions { display:flex; }
+      .header-actions button, .header-actions .btn { min-height:44px; }
+      nav.tabs { position:sticky; top:0; z-index:90; padding:.3rem .5rem; gap:.2rem; flex-wrap:nowrap; -webkit-overflow-scrolling:touch; }
+      .tab-btn { white-space:nowrap; flex:0 0 auto; min-height:48px; padding:.5rem .85rem; font-size:.78rem; }
+      main { padding:.8rem .7rem 2.5rem; }
+      input[type="text"], input[type="number"], select, textarea { font-size:16px; min-height:44px; }
+      button, .btn { min-height:42px; }
+      .stats-grid { grid-template-columns:repeat(2, minmax(0,1fr)); }
+      .panel { padding:1rem; }
+      .table-container { max-height:calc(100dvh - 190px); -webkit-overflow-scrolling:touch; }
+      .qty-btn { width:27px; min-height:38px; padding:0; font-size:1.15rem; }
+      .qty-control { gap:0; padding:0 .1rem; }
+      .qty-val { min-width:1.2rem; text-align:center; font-size:.85rem; }
+      #view-collection table th:nth-child(2), #view-collection table td:nth-child(2) { display:none; }
+      #view-collection table th, #view-collection table td { padding:.4rem .25rem; font-size:.8rem; }
+      th, td { padding:.45rem .4rem; }
+      /* collection : on cache rareté, coût et « utilisés » pour tenir sur l'écran */
+      #view-collection table th:nth-child(5), #view-collection table td:nth-child(5),
+      #view-collection table th:nth-child(6), #view-collection table td:nth-child(6),
+      #view-collection table th:nth-child(12), #view-collection table td:nth-child(12) { display:none; }
+    }
+    @media (max-width:1100px) and (orientation:portrait) {
+      .side-buttons { max-width:none; gap:.7rem; }
+      .side-buttons button { min-height:84px; font-size:2rem; }
+      #board .side > .concede { min-height:48px; padding:.5rem 1.3rem; font-size:1rem; }
+      .board-bar button { min-height:46px; }
+      .tbracket { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    }
+    #tourRoot input:not([type]), #tourRoot input[type=text] { background:var(--bg-main); color:var(--text-main); border:1px solid var(--border); border-radius:2px; padding:.5rem .75rem; font-size:16px; min-height:44px; font-family:inherit; }
     #tossModal, #tourDialog { display:none; position:fixed; inset:0; z-index:6000; background:rgba(2,6,16,.92); align-items:center; justify-content:center; padding:1rem; }
     #tossModal.open, #tourDialog.open { display:flex; }
     .toss-box { text-align:center; } .toss-box h2 { letter-spacing:.2em; text-transform:uppercase; color:var(--gold); }
@@ -889,8 +929,9 @@
     <img id="brandLogo" src="images/logo.png" alt="" onerror="this.remove()">
     <h1>SWU Manager</h1>
     <span class="badge">Collection & Decks</span>
+    <button id="menuToggle" class="menu-toggle" onclick="document.querySelector('header').classList.toggle('open')" aria-label="Menu des données">⚙️ Données</button>
   </div>
-  <div class="header-actions">
+  <div class="header-actions" id="headerActions">
     <span id="syncStatus" style="font-size:12px">⚪ Aucun fichier relié</span>
     <button id="btnResume" class="primary" style="display:none" onclick="resumeSync()">▶️ Reprendre la synchro</button>
     <button onclick="linkExcel(false)">🔗 Créer un Excel synchronisé</button>
@@ -920,8 +961,8 @@
     <div class="stats-grid" id="collectionStats"></div>
 
     <div class="filters-bar">
-      <input type="text" id="searchInput" class="search-input" placeholder="Rechercher par nom, trait, mot-clé ou numéro (ex: Vader, 010)..." oninput="renderCollectionTable()" />
-      <select id="filterSet" onchange="renderCollectionTable()">
+      <input type="text" id="searchInput" class="search-input" placeholder="Rechercher par nom, trait, mot-clé ou numéro (ex: Vader, 010)..." oninput="refilterCollection()" />
+      <select id="filterSet" onchange="refilterCollection()">
         <option value="ALL">Toutes les extensions</option>
         <option value="SOR">SOR - Spark of Rebellion</option>
         <option value="SHD">SHD - Shadows of the Galaxy</option>
@@ -930,7 +971,7 @@
         <option value="LOF">LOF - Legends of the Force</option>
         <option value="SEC">SEC - Secrets of Power</option>
       </select>
-      <select id="filterAspect" onchange="renderCollectionTable()">
+      <select id="filterAspect" onchange="refilterCollection()">
         <option value="ALL">Tous les aspects</option>
         <option value="Vigilance">Vigilance (Bleu)</option>
         <option value="Command">Command (Vert)</option>
@@ -940,7 +981,7 @@
         <option value="Villainy">Villainy (Noir)</option>
         <option value="NEUTRAL">Neutre</option>
       </select>
-      <select id="filterRarity" onchange="renderCollectionTable()">
+      <select id="filterRarity" onchange="refilterCollection()">
         <option value="ALL">Toutes raretés</option>
         <option value="C">Commune (C)</option>
         <option value="U">Unco (U)</option>
@@ -948,7 +989,7 @@
         <option value="L">Légendaire (L)</option>
         <option value="S">Spéciale (S)</option>
       </select>
-      <select id="filterStatus" onchange="renderCollectionTable()">
+      <select id="filterStatus" onchange="refilterCollection()">
         <option value="ALL">Toutes les cartes</option>
         <option value="OWNED">Possédées (Total > 0)</option>
         <option value="MISSING_PLAYSET">Playset incomplet (< 3)</option>
@@ -1340,7 +1381,7 @@
       sortState.key = key;
       sortState.asc = true;
     }
-    renderCollectionTable();
+    refilterCollection();
   }
 
   function renderStats() {
@@ -1473,7 +1514,7 @@
       return;
     }
 
-    const htmlRows = filtered.map(c => {
+    const rowHtml = c => {
       const tot = getCardTotal(c);
       const versions = getReprintVersions(c);
       const isReprint = versions.length > 1;
@@ -1511,10 +1552,32 @@
           <td class="${availClass}">${avail}</td>
         </tr>
       `;
-    });
-
-    tbody.innerHTML = htmlRows.join('');
+    };
+    colFiltered = filtered; colRowHtml = rowHtml;
+    if (colShown < COL_STEP) colShown = COL_STEP;
+    const first = filtered.slice(0, colShown);
+    tbody.innerHTML = first.map(rowHtml).join('') + colMoreRow(filtered.length, first.length);
   }
+
+  // rendu progressif : on n'affiche que quelques dizaines de lignes, la suite arrive en faisant défiler
+  const COL_STEP = 60;
+  let colShown = COL_STEP, colFiltered = [], colRowHtml = null;
+  function colMoreRow(total, shown) {
+    return shown < total ? `<tr id="colMore"><td colspan="13" style="text-align:center;padding:.9rem;color:var(--text-muted)">… ${total - shown} cartes de plus : continue de faire défiler</td></tr>` : '';
+  }
+  function colLoadMore() {
+    const shown = document.querySelectorAll('#collectionBody tr:not(#colMore)').length;
+    if (!colRowHtml || shown >= colFiltered.length) return;
+    colShown = Math.min(colFiltered.length, shown + COL_STEP);
+    const body = document.getElementById('collectionBody');
+    const more = document.getElementById('colMore'); if (more) more.remove();
+    body.insertAdjacentHTML('beforeend', colFiltered.slice(shown, colShown).map(colRowHtml).join('') + colMoreRow(colFiltered.length, colShown));
+  }
+  function refilterCollection() { colShown = COL_STEP; renderCollectionTable(); const c = document.querySelector('#view-collection .table-container'); if (c) c.scrollTop = 0; }
+  document.addEventListener('DOMContentLoaded', () => {
+    const c = document.querySelector('#view-collection .table-container');
+    if (c) c.addEventListener('scroll', () => { if (c.scrollTop + c.clientHeight > c.scrollHeight - 500) colLoadMore(); }, { passive: true });
+  });
 
   function renderQtyCell(setCode, id, field, val) {
     return `
@@ -2211,6 +2274,11 @@
       reader.readAsBinaryString(file);
     }
     e.target.value = '';
+  });
+
+  // Safari/iPad ne sait pas relier un fichier Excel : on masque ces boutons pour ne pas encombrer
+  if (!window.showSaveFilePicker) document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.header-actions [onclick*="linkExcel"], #syncStatus, #btnResume').forEach(e => e.style.setProperty('display', 'none', 'important'));
   });
 
   function renderAll() {
