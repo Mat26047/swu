@@ -694,6 +694,12 @@
       .tbracket { overflow-x:auto; -webkit-overflow-scrolling:touch; }
     }
     #tourRoot input:not([type]), #tourRoot input[type=text] { background:var(--bg-main); color:var(--text-main); border:1px solid var(--border); border-radius:2px; padding:.5rem .75rem; font-size:16px; min-height:44px; font-family:inherit; }
+    /* collection : colonnes de quantités et d'en-tête bien centrées */
+    #view-collection th:nth-child(n+7), #view-collection td:nth-child(n+7) { text-align:center; }
+    #view-collection td .qty-control { display:flex; align-items:center; justify-content:space-between; width:100%; max-width:130px; margin:0 auto; }
+    #view-collection .qty-btn { display:flex; align-items:center; justify-content:center; flex:0 0 auto; line-height:1; padding:0; }
+    #view-collection .qty-val { flex:1; display:block; text-align:center; line-height:1; font-variant-numeric:tabular-nums; }
+    #view-collection th { vertical-align:middle; }
     #tossModal, #tourDialog { display:none; position:fixed; inset:0; z-index:6000; background:rgba(2,6,16,.92); align-items:center; justify-content:center; padding:1rem; }
     #tossModal.open, #tourDialog.open { display:flex; }
     .toss-box { text-align:center; } .toss-box h2 { letter-spacing:.2em; text-transform:uppercase; color:var(--gold); }
