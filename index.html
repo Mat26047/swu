@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SWU Collection & Deck Manager</title>
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <link rel="icon" href="images/logo.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SWU" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#08111f" />
   <!-- SheetJS pour lire/écrire Excel (.xlsx, .xlsm, .csv) directement dans le navigateur -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
@@ -664,7 +671,10 @@
       button, .btn { min-height:42px; }
       .stats-grid { grid-template-columns:repeat(2, minmax(0,1fr)); }
       .panel { padding:1rem; }
-      .table-container { max-height:calc(100dvh - 190px); -webkit-overflow-scrolling:touch; }
+      #view-collection .table-container { max-height:none; overflow:visible; }
+      #view-collection thead th { position:sticky; top:57px; z-index:5; background:#0d1729; }
+      .table-container { -webkit-overflow-scrolling:touch; }
+      #view-collection tr { contain:layout style; }
       .qty-btn { width:27px; min-height:38px; padding:0; font-size:1.15rem; }
       .qty-control { gap:0; padding:0 .1rem; }
       .qty-val { min-width:1.2rem; text-align:center; font-size:.85rem; }
@@ -1371,7 +1381,10 @@
     const next = Math.max(0, (card[field] || 0) + delta);
     card[field] = next;
     saveState();
+    const cont = document.querySelector('#view-collection .table-container'), top = cont ? cont.scrollTop : 0, py = window.scrollY;
     renderAll();
+    if (cont) cont.scrollTop = top;
+    window.scrollTo(0, py);
   }
 
   function sortBy(key) {
@@ -1576,7 +1589,9 @@
   function refilterCollection() { colShown = COL_STEP; renderCollectionTable(); const c = document.querySelector('#view-collection .table-container'); if (c) c.scrollTop = 0; }
   document.addEventListener('DOMContentLoaded', () => {
     const c = document.querySelector('#view-collection .table-container');
-    if (c) c.addEventListener('scroll', () => { if (c.scrollTop + c.clientHeight > c.scrollHeight - 500) colLoadMore(); }, { passive: true });
+    const check = () => { const m = document.getElementById('colMore'); if (m && m.getBoundingClientRect().top < innerHeight + 900) { colLoadMore(); requestAnimationFrame(check); } };
+    if (c) c.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('scroll', check, { passive: true });
   });
 
   function renderQtyCell(setCode, id, field, val) {
