@@ -553,6 +553,21 @@
     .deck-editor { border:1px solid var(--accent); border-radius:2px; box-shadow:0 0 30px rgba(79,216,255,.3); }
     /* place pour les deux boutons de chaque ligne */
     @media (min-width:701px) { #deckEditorRows .editor-row, .editor-head.editor-row { grid-template-columns:80px 65px minmax(0,1fr) 75px 105px 78px; } }
+    table.lgt td, table.lgt th { text-align:center; padding:.35rem .4rem; } table.lgt td:nth-child(2), table.lgt th:nth-child(2) { text-align:left; } table.lgt tr.q td { background:rgba(79,216,255,.1); }
+    .lgr { margin:.5rem 0; } .lgr h4 { margin:.3rem 0; color:var(--gold); font-size:.85rem; }
+    .lgm { display:grid; grid-template-columns:1fr auto 1fr auto; gap:.6rem; align-items:center; padding:.4rem .5rem; border-bottom:1px solid rgba(255,255,255,.07); }
+    .lgm .lgn:last-of-type { text-align:left; } .lgm .lgn.won { font-weight:700; color:#6ee7a8; } .lgm .lgn.lost { opacity:.55; } .lgm .lgs { text-align:center; min-width:4.5rem; }
+    .lgm small { color:#8ea3bd; } .lgm .tplay { margin:0; }
+    .match:has(.tbye) { border-style:dashed; opacity:.65; }
+    #sysBars { position:fixed; left:0; right:0; bottom:0; z-index:4000; display:flex; flex-direction:column; gap:1px; }
+    .sysbar { display:flex; justify-content:space-between; align-items:center; gap:.8rem; flex-wrap:wrap; padding:.55rem .9rem; background:#102a43; border-top:1px solid #2d4a6e; font-size:.9rem; }
+    .sysbar.resume { background:#3b2a05; border-color:#a16207; }
+    .sysbar button { margin-left:.4rem; }
+    .ds-tiles { display:flex; flex-wrap:wrap; gap:.5rem; } .ds-tile { flex:1 1 110px; background:#0d1729; border:1px solid var(--border); border-radius:8px; padding:.5rem .6rem; text-align:center; }
+    .ds-tile b { display:block; font-size:1.25rem; } .ds-tile small { color:var(--text-muted); }
+    .ds-line { display:flex; justify-content:space-between; gap:.6rem; padding:.2rem 0; border-bottom:1px solid rgba(255,255,255,.06); font-size:.9rem; }
+    .ds-curve { display:flex; gap:.35rem; align-items:flex-end; height:100px; } .ds-bar { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; font-size:.75rem; }
+    .ds-bar i { display:block; width:70%; background:#38bdf8; border-radius:3px 3px 0 0; min-height:2px; } .ds-bar small { color:var(--text-muted); }
   </style>
   <style>
     .view-group { margin-bottom:1.2rem; }
@@ -628,10 +643,11 @@
     .pill { font-style:normal; font-size:.7rem; padding:.05rem .45rem; border-radius:10px; align-self:flex-start; }
     .pill.hero { background:rgba(79,216,255,.15); color:#9fe6ff; } .pill.vill { background:rgba(255,80,60,.18); color:#ff9d92; }
     .tturn { font-size:1.2rem; margin:.5rem 0 1rem; } .seat0 { color:#4fd8ff; } .seat1 { color:#ffb02e; }
-    .tbracket { display:flex; gap:28px; overflow-x:auto; padding-bottom:1rem; align-items:stretch; }
+    .tbracket { display:flex; gap:28px; overflow-x:auto; padding-bottom:1rem; align-items:flex-start; }
+    table.lk td { vertical-align:middle; } table.lk select { width:100%; } tr.lk-warn td { background:rgba(255,176,46,.08); }
     .tcolumn { display:flex; flex-direction:column; min-width:270px; }
     .tcolumn h3 { text-align:center; font-size:.85rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:.6rem; } .tcolumn h3 small { display:block; color:#8ea3bd; letter-spacing:.1em; }
-    .mw { flex:1; display:flex; align-items:center; position:relative; padding:.5rem 0; min-height:120px; }
+    .mw { flex:none; display:flex; align-items:center; position:relative; box-sizing:border-box; padding:.4rem 0; height:calc(var(--h, 130px) * var(--k, 1)); }
     .match { width:100%; border:1px solid var(--border); background:rgba(8,16,32,.85); position:relative; }
     .match.done { border-color:#2d4a6e; }
     .trow { display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.45rem .6rem; border-left:4px solid transparent; }
@@ -644,10 +660,10 @@
     .tbye { text-align:center; font-size:.7rem; color:#6f84a0; padding:.2rem; letter-spacing:.1em; }
     .tplay { width:100%; border-radius:0; padding:.45rem; } .tscore { text-align:center; font-size:.78rem; color:#8ea3bd; padding:.2rem; border-top:1px solid rgba(255,255,255,.07); letter-spacing:.1em; }
     .mw::after { content:''; position:absolute; right:-14px; width:14px; border-right:2px solid #2d4a6e; }
-    .tcolumn:not(:last-child) .mw:nth-child(even)::after { top:calc(50% - 0px); }
+    .tcolumn:not(:last-child) .mw:nth-of-type(even)::after { top:calc(50% - 0px); }
     .tcolumn:not(:first-child) .match::before { content:''; position:absolute; left:-14px; top:50%; width:14px; border-top:2px solid #2d4a6e; }
-    .tcolumn:not(:last-child) .mw:nth-child(odd)::after { top:50%; bottom:0; border-top:2px solid #2d4a6e; }
-    .tcolumn:not(:last-child) .mw:nth-child(even)::after { top:0; bottom:50%; border-bottom:2px solid #2d4a6e; }
+    .tcolumn:not(:last-child) .mw:nth-of-type(odd)::after { top:50%; bottom:0; border-top:2px solid #2d4a6e; }
+    .tcolumn:not(:last-child) .mw:nth-of-type(even)::after { top:0; bottom:50%; border-bottom:2px solid #2d4a6e; }
     .tcolumn:last-child .mw::after { display:none; }
     .tchamp { text-align:center; font-size:1.4rem; padding:.8rem; border:1px solid var(--gold); margin-bottom:1rem; background:rgba(255,200,60,.08); } .tchamp span { color:#8ea3bd; font-size:.9rem; }
     .sbar { display:grid; grid-template-columns:minmax(90px,1.1fr) 2fr minmax(90px,1fr); gap:.5rem; align-items:center; margin:.3rem 0; font-size:.88rem; }
@@ -703,6 +719,19 @@
     #view-collection .qty-btn { display:flex; align-items:center; justify-content:center; flex:0 0 auto; line-height:1; padding:0; }
     #view-collection .qty-val { flex:1; display:block; text-align:center; line-height:1; font-variant-numeric:tabular-nums; }
     #view-collection th { vertical-align:middle; }
+    .mx-wrap { max-height:none !important; overflow-x:auto; }
+    table.mx { border-collapse:separate; border-spacing:2px; width:auto; }
+    table.mx th, table.mx td { text-align:center; padding:.35rem .3rem; font-size:.78rem; white-space:nowrap; min-width:2.5rem; }
+    table.mx th.mx-name { text-align:left; position:sticky; left:0; background:#0d1729; z-index:2; max-width:9rem; overflow:hidden; text-overflow:ellipsis; }
+    table.mx th.mx-col { height:7.5rem; vertical-align:bottom; min-width:2rem; padding:.2rem 0; }
+    table.mx th.mx-col span { writing-mode:vertical-rl; transform:rotate(180deg); display:inline-block; max-height:7rem; overflow:hidden; font-size:.75rem; }
+    table.mx td.mx-self { color:#475569; background:rgba(255,255,255,.03); } table.mx td.mx-none { background:rgba(255,255,255,.02); }
+    table.mx td.mx-tot { min-width:3.4rem; }
+    #tourView { display:none; position:fixed; inset:0; z-index:5500; background:#050b16; padding:.8rem; }
+    #tourView.open { display:block; }
+    .tv-box { height:100%; overflow:auto; -webkit-overflow-scrolling:touch; }
+    .tv-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; position:sticky; left:0; } .tv-head h2 { margin:0; } .tv-head h2 small { font-size:.7em; color:var(--text-muted); letter-spacing:0; }
+    tr.hrow { cursor:pointer; } tr.hrow:hover td { background:rgba(79,216,255,.08); }
     #tossModal, #tourDialog { display:none; position:fixed; inset:0; z-index:6000; background:rgba(2,6,16,.92); align-items:center; justify-content:center; padding:1rem; }
     #tossModal.open, #tourDialog.open { display:flex; }
     .toss-box { text-align:center; } .toss-box h2 { letter-spacing:.2em; text-transform:uppercase; color:var(--gold); }
@@ -954,7 +983,7 @@
   <div class="brand">
     <img id="brandLogo" src="images/logo.png" alt="" onerror="this.remove()">
     <h1>SWU Manager</h1>
-    <span class="badge">Collection & Decks · v63</span>
+    <span class="badge">Collection & Decks · v70</span>
     <button id="menuToggle" class="menu-toggle" onclick="document.querySelector('header').classList.toggle('open')" aria-label="Menu des données">⚙️ Données</button>
   </div>
   <div class="header-actions" id="headerActions">
@@ -1165,19 +1194,22 @@
       <p id="rarityLabel" class="help" style="text-align:center"></p></div>
     <div style="display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 1.5rem">
       <button class="primary" onclick="startGame()">⚔️ Lancer la partie</button>
-      <button id="btnResumeGame" onclick="openBoard()">▶️ Reprendre la partie en cours</button>
+      <button id="btnResumeGame" onclick="resumeGame()">▶️ Reprendre la partie en cours</button>
       <button onclick="exportMatches()">📥 Exporter les résultats (.xlsx)</button>
     </div>
     <div id="matchHistory"></div>
+    <div id="matrixBox"></div>
   </section>
 </main>
 
 <div id="toast" class="toast"></div>
+<div id="sysBars"></div>
 <div id="board">
   <div class="board-bar">
     <button onclick="closeBoard()">← Retour</button>
     <button onclick="document.getElementById('board').classList.toggle('facing')">🔃 Face à face</button>
     <button id="btnStyle" onclick="toggleDmgStyle()">✨ Étincelles</button>
+    <button id="btnUndo" onclick="undoHit()" disabled>↶ Annuler</button>
     <button id="btnSound" onclick="toggleSound()">🔊 Son</button>
     <button class="danger" onclick="abandonGame()">Abandonner</button>
   </div>
@@ -1206,6 +1238,7 @@
   <div class="coin-wrap"><div class="coin" id="coin"><div class="face f1"><span id="tossN0"></span></div><div class="face f2"><span id="tossN1"></span></div></div></div>
   <p id="tossResult"></p><button class="primary" id="tossBtn" style="display:none">Continuer</button></div></div>
 <div id="tourDialog"><div class="confirm-box" id="tourDialogBox"></div></div>
+<div id="tourView"><div class="tv-box" id="tourViewBox"></div></div>
 <div id="cardViewer" role="dialog" aria-modal="true" onclick="if(event.target===this) closeCard()">
   <strong id="cardTitle"></strong>
   <img id="cardImage" alt="">
@@ -1882,6 +1915,58 @@
   const DECK_COLORS = [['Vigilance','🔵 Bleu'], ['Command','🟢 Vert'], ['Aggression','🔴 Rouge'], ['Cunning','🟡 Jaune'], ['Heroism','⚪ Héroïsme'], ['Villainy','⚫ Infamie']];
 
   // Couleurs d'un deck = aspects de son leader et de sa base
+  // courbe de coût du deck principal
+  function deckProfile(d) {
+    const curve = Array(8).fill(0);
+    d.cards.filter(c => c.zone === 'Main').forEach(it => {
+      const c = findCardInCollection(it.set, it.id, it.name) || {}, v = parseInt(c.cost, 10);
+      if (!isNaN(v)) curve[Math.min(7, Math.max(0, v))] += it.count || 1;
+    });
+    return { curve };
+  }
+
+  // ----- fiche de statistiques d'un deck (parties libres + manches de tournoi) -----
+  function deckGames(name) {
+    const out = [];
+    matches.forEach(m => m.players.forEach((p, i) => {
+      if (p.deck !== name) return;
+      const o = m.players[1 - i];
+      if (o.deck === name) return;
+      out.push({ date: m.date, opp: o.deck, win: m.winner === i, src: 'libre', dmg: p.damage, min: m.minutes });
+    }));
+    tourHist.forEach(t => t.matches.forEach(mm => {
+      [[mm.a, mm.b], [mm.b, mm.a]].forEach(([me, op]) => {
+        if (!t.decks[me] || !t.decks[op] || t.decks[me].deck !== name || t.decks[op].deck === name) return;
+        mm.games.forEach(g => out.push({ date: t.date, opp: t.decks[op].deck, win: g.winner === me, src: 'tournoi', dmg: g.dmg ? g.dmg[me] : undefined }));
+      });
+    }));
+    return out.sort((a, b) => a.date - b.date);
+  }
+  function deckSheetHtml(deck) {
+    const E = escapeEditorValue, P = deckProfile(deck), G = deckGames(deck.name), W = G.filter(g => g.win).length;
+    const titles = tourHist.filter(t => t.decks[t.champion] && t.decks[t.champion].deck === deck.name).length;
+    const played = tourHist.filter(t => Object.values(t.decks).some(x => x.deck === deck.name)).length;
+    const mins = G.filter(g => g.min).map(g => g.min), dmgs = G.filter(g => typeof g.dmg === 'number').map(g => g.dmg);
+    const avg = a => a.length ? Math.round(a.reduce((s, x) => s + x, 0) / a.length * 10) / 10 : null;
+    const tile = (v, l) => `<div class="ds-tile"><b>${v}</b><small>${l}</small></div>`;
+    const vs = {};
+    G.forEach(g => { const c = vs[g.opp] = vs[g.opp] || { w: 0, l: 0 }; g.win ? c.w++ : c.l++; });
+    const rows = Object.entries(vs).map(([o, c]) => ({ o, w: c.w, l: c.l, p: c.w / (c.w + c.l) }));
+    const solid = rows.filter(r => r.w + r.l >= 2), pool = solid.length >= 2 ? solid : rows;
+    const sorted = [...pool].sort((a, b) => b.p - a.p || (b.w + b.l) - (a.w + a.l)), k = Math.min(3, Math.ceil(sorted.length / 2));
+    const best = sorted.slice(0, k), worst = sorted.slice(k).reverse().slice(0, 3);
+    const line = r => `<div class="ds-line"><span>${E(r.o)}</span><span>${r.w}-${r.l} <small>(${Math.round(r.p * 100)} %)</small></span></div>`;
+    const maxc = Math.max(1, ...P.curve);
+    const curve = P.curve.map((v, c) => `<div class="ds-bar"><i style="height:${Math.round(v * 60 / maxc)}px"></i><b>${v || ''}</b><small>${c === 7 ? '7+' : c}</small></div>`).join('');
+    const recent = G.slice(-8).reverse().map(g => `<div class="ds-line"><span>${new Date(g.date).toLocaleDateString('fr-FR')} · ${g.src}</span><span>${g.win ? '✅' : '❌'} ${E(g.opp)}</span></div>`).join('');
+    return `<section class="view-group deck-sheet"><h3>📊 Fiche du deck</h3>
+      <div class="ds-tiles">${tile(G.length || '–', 'manches / parties')}${tile(G.length ? Math.round(W * 100 / G.length) + ' %' : '–', 'victoires')}${tile(titles + ' / ' + played, 'titres / tournois')}${tile(mins.length ? avg(mins) + ' min' : '–', 'durée moyenne')}${tile(dmgs.length ? avg(dmgs) : '–', 'dégâts subis en moyenne')}</div>
+      <h4 style="margin:.8rem 0 .3rem">Courbe de coût</h4><div class="ds-curve">${curve}</div>
+      ${G.length ? `<div class="two-col" style="margin-top:.8rem"><div><h4>💪 Meilleurs face-à-face</h4>${best.map(line).join('')}</div><div><h4>⚠️ Plus difficiles</h4>${worst.length ? worst.map(line).join('') : '<small class="help">—</small>'}</div></div>
+      <h4 style="margin:.8rem 0 .3rem">Derniers résultats</h4>${recent}` : '<p class="help">Pas encore de partie enregistrée avec ce deck : les statistiques apparaîtront après les premiers matchs.</p>'}
+    </section>`;
+  }
+
   function getDeckInfo(d) {
     const aspects = new Set();
     d.cards.filter(c => c.zone === 'Leader' || c.zone === 'Base').forEach(item => {
@@ -2798,6 +2883,7 @@
   // ==================== FICHE D'UN DECK (LECTURE SEULE) ====================
   let viewingDeckUid = null;
 
+  function openDeckByName(n) { const d = decks.find(x => x.name === n); if (d) openDeckView(d.uid); else showToast('Ce deck n\'est pas (ou plus) dans « Mes decks ».'); }
   function openDeckView(uid) {
     viewingDeckUid = uid;
     if (!pricesTried) loadPrices(false);
@@ -2849,7 +2935,7 @@
     document.getElementById('deckViewTitle').textContent = deck.name;
     document.getElementById('deckViewSummary').innerHTML =
       `${main.reduce((s, e) => s + e.item.count, 0)} cartes dans le deck principal • ${deckPriceHtml(deck)}`;
-    document.getElementById('deckViewBody').innerHTML = html || '<p class="help">Ce deck est vide.</p>';
+    document.getElementById('deckViewBody').innerHTML = deckSheetHtml(deck) + (html || '<p class="help">Ce deck est vide.</p>');
   }
 
   // ==================== RECHERCHE DE CARTE DANS L'ÉDITEUR ====================
@@ -2954,7 +3040,7 @@
 
   // ==================== TOURNOI ====================
   const TOUR_KEY = 'swu_tournoi_v1';
-  const defaultTour = () => ({ step: 1, cfg: { n: 8, pickMode: 'random', bo: 1, boFrom: 'start', assign: 'random', names: ['Joueur 1', 'Joueur 2'] }, deckUids: [], owner: {}, draft: null, rounds: null });
+  const defaultTour = () => ({ step: 1, cfg: { n: 8, pickMode: 'random', bo: 1, boFrom: 'start', assign: 'random', names: ['Joueur 1', 'Joueur 2'], format: 'ko', groups: 2, qual: 2, lbo: 1, swissRounds: 0, sets: [], perSet: 3 }, deckUids: [], owner: {}, draft: null, rounds: null });
   let tour = null;
   try { tour = JSON.parse(localStorage.getItem(TOUR_KEY)); } catch (e) { console.warn(e); }
   if (!tour || !tour.cfg) tour = defaultTour();
@@ -2976,6 +3062,7 @@
   const tRoundName = left => ({ 1: 'Finale', 2: 'Demi-finales', 3: 'Quarts de finale', 4: 'Huitièmes', 5: 'Seizièmes' }[left] || `Tour de ${2 ** left}`);
 
   function tourEvenN() {
+    if (tour.cfg.pickMode === 'setdraw') return 32;
     const max = Math.min(32, tEligible().length - (tEligible().length % 2));
     let n = Math.max(2, Math.min(max, tour.cfg.n - (tour.cfg.n % 2)));
     tour.cfg.n = n;
@@ -2986,7 +3073,10 @@
   function tourPickDecks() {
     const elig = tEligible().map(d => d.uid), n = tour.cfg.n, mode = tour.cfg.pickMode;
     let out = [];
-    if (mode === 'hv') {
+    if (mode === 'setdraw') {
+      (tour.cfg.sets || []).forEach(k => { out.push(...shuffled(elig.filter(u => tLeaderSet(u) === k)).slice(0, tour.cfg.perSet || 3)); });
+      tour.cfg.n = out.length;
+    } else if (mode === 'hv') {
       const H = shuffled(elig.filter(u => tLeaderAspect(u) === 'H')), V = shuffled(elig.filter(u => tLeaderAspect(u) === 'V')), N = shuffled(elig.filter(u => tLeaderAspect(u) === 'N'));
       while (out.length < n && (H.length || V.length)) {
         const nh = out.filter(u => tLeaderAspect(u) === 'H').length, nv = out.filter(u => tLeaderAspect(u) === 'V').length;
@@ -3040,8 +3130,158 @@
     return c[0] === c[1] && c[0] + c[1] === tour.deckUids.length && tour.deckUids.length >= 2;
   }
 
+  // ==================== POULES, RONDE SUISSE, INTRA-SET ====================
+  // format : 'ko' (élimination directe), 'poules', 'suisse', 'set' (une poule par set de leader).
+  // Phase 1 = classement (tour.league), phase 2 facultative = tableau final entre les meilleurs (tour.rounds).
+  const tFormat = () => tour.cfg.format || 'ko';
+  const FORMATS = { ko: 'Élimination directe', poules: 'Poules', suisse: 'Ronde suisse', set: 'Intra-set (une poule par set)' };
+  const isLeagueFmt = () => tFormat() !== 'ko';
+  const leagueMatches = g => g.rounds.flatMap(r => r.matches);
+  const allLeagueMatches = () => tour.league ? tour.league.groups.flatMap(leagueMatches) : [];
+  const groupLetter = i => String.fromCharCode(65 + i);
+
+  // classement d'une poule : points (1 par match gagné), puis différence de manches, puis dégâts infligés − subis
+  function leagueStand(g) {
+    const R = Object.fromEntries(g.uids.map(u => [u, { uid: u, p: 0, w: 0, l: 0, gw: 0, gl: 0, dd: 0, pts: 0 }]));
+    leagueMatches(g).forEach(m => {
+      if (!m.winner) return;
+      if (m.bye) { const r = R[m.a]; r.p++; r.w++; r.pts++; return; }
+      [[m.a, m.b], [m.b, m.a]].forEach(([me, op]) => {
+        const r = R[me]; r.p++;
+        if (m.winner === me) { r.w++; r.pts++; } else r.l++;
+        m.games.forEach(gm => { if (gm.winner === me) r.gw++; else r.gl++; r.dd += (gm.dmg[op] || 0) - (gm.dmg[me] || 0); });
+      });
+    });
+    return Object.values(R).sort((x, y) => y.pts - x.pts || (y.gw - y.gl) - (x.gw - x.gl) || y.dd - x.dd || (tDeck(x.uid) ? tDeck(x.uid).name : x.uid).localeCompare(tDeck(y.uid) ? tDeck(y.uid).name : y.uid, 'fr'));
+  }
+  const lgMatch = (g, r, i, a, b) => ({ id: `g${g}r${r}m${i}`, lg: true, g, r, i, a, b, bo: tour.cfg.lbo === 3 ? 3 : 1, games: [], winner: null, bye: false });
+
+  function roundRobin(gi, uids) {
+    const L = [...uids]; if (L.length % 2) L.push(null);
+    const n = L.length, rounds = [];
+    for (let r = 0; r < n - 1; r++) {
+      const ms = [];
+      for (let i = 0; i < n / 2; i++) { const a = L[i], b = L[n - 1 - i]; if (a && b) ms.push(lgMatch(gi, r, ms.length, a, b)); }
+      rounds.push({ matches: ms });
+      L.splice(1, 0, L.pop());
+    }
+    return rounds;
+  }
+  const swissLimit = n => Math.max(1, Math.min(n - 1, parseInt(tour.cfg.swissRounds, 10) || Math.ceil(Math.log2(Math.max(2, n)))));
+  // appariement suisse : on rapproche les decks au même nombre de points, sans rejouer le même adversaire, de préférence entre joueurs différents
+  function swissNextRound(g) {
+    const gi = tour.league.groups.indexOf(g), r = g.rounds.length;
+    const played = new Set(), hadBye = new Set();
+    leagueMatches(g).forEach(m => { if (m.bye) hadBye.add(m.a); else played.add(m.a + '|' + m.b), played.add(m.b + '|' + m.a); });
+    let order = r === 0 ? shuffled(g.uids) : leagueStand(g).map(x => x.uid);
+    const ms = [];
+    if (order.length % 2) {
+      const cand = [...order].reverse().find(u => !hadBye.has(u)) || order[order.length - 1];
+      order = order.filter(u => u !== cand);
+      const b = lgMatch(gi, r, ms.length, cand, null); b.bye = true; b.winner = cand; b.bo = 1; ms.push(b);
+    }
+    while (order.length) {
+      const x = order.shift();
+      const ok = order.filter(y => !played.has(x + '|' + y));
+      const pool = ok.length ? ok : order;
+      const y = pool.find(v => tour.owner[v] !== tour.owner[x]) || pool[0];
+      order.splice(order.indexOf(y), 1);
+      ms.push(lgMatch(gi, r, ms.length, x, y));
+    }
+    g.rounds.push({ matches: ms });
+  }
+
+  function tourDrawLeague() {
+    const f = tFormat(), c = tour.cfg;
+    let groups;
+    if (f === 'set') {
+      const by = {};
+      tour.deckUids.forEach(u => (by[tLeaderSet(u)] = by[tLeaderSet(u)] || []).push(u));
+      groups = Object.keys(by).sort((a, b) => KNOWN_SETS.indexOf(a) - KNOWN_SETS.indexOf(b)).map(k => ({ name: 'Set ' + k, uids: shuffled(by[k]) }));
+    } else if (f === 'suisse') groups = [{ name: 'Ronde suisse', uids: shuffled(tour.deckUids) }];
+    else {
+      const gc = Math.max(1, parseInt(c.groups, 10) || 1);
+      const J0 = shuffled(tour.deckUids.filter(u => tour.owner[u] === 0)), J1 = shuffled(tour.deckUids.filter(u => tour.owner[u] === 1));
+      groups = Array.from({ length: gc }, (_, i) => ({ name: gc === 1 ? 'Championnat' : 'Poule ' + groupLetter(i), uids: [] }));
+      J0.forEach((u, i) => groups[i % gc].uids.push(u));      // chaque poule reçoit autant de decks de chaque joueur
+      J1.forEach((u, i) => groups[i % gc].uids.push(u));
+    }
+    groups.forEach((g, gi) => { g.rounds = f === 'suisse' ? [] : roundRobin(gi, g.uids); });
+    tour.league = { groups };
+    tour.rounds = null;
+    tour.id = 't_' + Date.now();
+    if (f === 'suisse') swissNextRound(groups[0]);
+    saveTour();
+  }
+
+  const tourLeagueDone = () => !!tour.league && tour.league.groups.every(g => (tFormat() !== 'suisse' || g.rounds.length >= swissLimit(g.uids.length)) && leagueMatches(g).every(m => m.winner));
+  const tourQualCount = g => Math.min(g.uids.length, parseInt(tour.cfg.qual, 10) || 0);
+  // qualifiés pour la phase finale, du mieux classé au moins bien classé (les premiers de poule d'abord)
+  function tourQualified() {
+    const q = [];
+    tour.league.groups.forEach((g, gi) => leagueStand(g).slice(0, tourQualCount(g)).forEach((r, k) => q.push({ uid: r.uid, rank: k, gi, row: r })));
+    return q.sort((x, y) => x.rank - y.rank || y.row.pts - x.row.pts || (y.row.gw - y.row.gl) - (x.row.gw - x.row.gl) || y.row.dd - x.row.dd || x.gi - y.gi).map(x => x.uid);
+  }
+  const seedOrder = P => { let a = [1]; while (a.length < P) { const m = a.length * 2 + 1; a = a.flatMap(x => [x, m - x]); } return a; };
+  function tourStartFinals() {
+    if (!tourLeagueDone()) return;
+    const seeds = tourQualified(), n = seeds.length;
+    if (n < 2) return;
+    const R = tRoundsCount(n), P = 2 ** R, order = seedOrder(P), rounds = [];
+    for (let r = 0; r < R; r++) rounds.push(Array.from({ length: P / 2 ** (r + 1) }, (_, i) => ({ id: `r${r}m${i}`, r, i, a: null, b: null, bye: false, bo: tBoFor(tour.cfg, R - r), games: [], winner: null })));
+    rounds[0].forEach((m, i) => { const a = seeds[order[2 * i] - 1], b = seeds[order[2 * i + 1] - 1]; m.a = a || b || null; m.b = a && b ? b : null; if (!(a && b)) m.bye = true; });
+    tour.rounds = rounds;
+    rounds[0].forEach(m => { if (m.bye) tourSetWinner(m, m.a); });
+    saveTour(); renderTournoi();
+  }
+  function tourNextSwiss() {
+    const g = tour.league.groups[0];
+    if (g.rounds.length >= swissLimit(g.uids.length) || !leagueMatches(g).every(m => m.winner)) return;
+    swissNextRound(g); saveTour(); renderTournoi();
+  }
+  function tourChampion() {
+    if (tour.rounds) return tour.rounds[tour.rounds.length - 1][0].winner || null;
+    if (tour.league && tourLeagueDone() && !(parseInt(tour.cfg.qual, 10) > 0) && tour.league.groups.length === 1) return leagueStand(tour.league.groups[0])[0].uid;
+    return null;
+  }
+
+  // ----- affichage d'une phase de poules -----
+  function leagueTableHtml(rows, qualN, nm) {
+    const E = escapeEditorValue;
+    return `<div class="table-container"><table class="lgt"><thead><tr><th>#</th><th>Deck</th><th>J</th><th>V-D</th><th>Manches</th><th title="Dégâts infligés − subis">Dég.</th><th>Pts</th></tr></thead><tbody>${rows.map((r, i) => `<tr class="${i < qualN ? 'q' : ''}"><td>${i + 1}</td><td><b>${E(nm(r.uid).deck)}</b><br><small>${E(nm(r.uid).sub)}</small></td><td>${r.p}</td><td>${r.w}-${r.l}</td><td>${r.gw}-${r.gl}</td><td>${r.dd > 0 ? '+' : ''}${r.dd}</td><td><b>${r.pts}</b></td></tr>`).join('')}</tbody></table></div>`;
+  }
+  function renderLeagueHtml() {
+    const L = tour.league, E = escapeEditorValue, f = tFormat(), done = tourLeagueDone();
+    const nm = u => ({ deck: tDeck(u) ? tDeck(u).name : u, sub: `${tLeaderName(u)} · ${tName(tour.owner[u])}` });
+    const dn = u => E(tDeck(u) ? tDeck(u).name : u);
+    const matchRow = m => {
+      if (m.bye) return `<div class="lgm done"><span class="lgn">${dn(m.a)}</span><span class="lgs">exempt (victoire)</span><span></span></div>`;
+      const wa = tourWins(m, m.a), wb = tourWins(m, m.b), ready = !m.winner;
+      const cls = u => `lgn ${m.winner === u ? 'won' : m.winner ? 'lost' : ''}`;
+      return `<div class="lgm ${m.winner ? 'done' : ''}"><span class="${cls(m.a)}">${dn(m.a)} <small class="seat${tour.owner[m.a]}">${E(tName(tour.owner[m.a]))}</small></span><span class="lgs">${m.games.length ? `${wa} – ${wb}` : 'vs'}${m.bo === 3 ? ' <small>BO3</small>' : ''}</span><span class="${cls(m.b)}">${dn(m.b)} <small class="seat${tour.owner[m.b]}">${E(tName(tour.owner[m.b]))}</small></span>${ready ? `<button class="primary tplay" onclick="tourPlay('${m.id}')">▶ ${m.games.length ? 'Suite' : 'Jouer'}</button>` : ''}</div>`;
+    };
+    const koOn = !!tour.rounds, q = parseInt(tour.cfg.qual, 10) || 0;
+    let html = `<div class="panel"><h2>${FORMATS[f]}${f === 'suisse' ? ` <small>ronde ${Math.min(L.groups[0].rounds.length, swissLimit(L.groups[0].uids.length))}/${swissLimit(L.groups[0].uids.length)}</small>` : ''}</h2>
+      <p class="help">1 point par match gagné. Égalité : différence de manches, puis dégâts infligés − subis.${q ? ` Les ${q} premier(s) ${L.groups.length > 1 ? 'de chaque poule ' : ''}vont en phase finale (lignes surlignées).` : ''}</p>`;
+    L.groups.forEach(g => {
+      const st = leagueStand(g), open = !koOn && !done;
+      html += `<h3 style="margin:1rem 0 .4rem">${E(g.name)} <small>(${g.uids.length} decks)</small></h3>${leagueTableHtml(st, tourQualCount(g), nm)}
+        <details ${open ? 'open' : ''}><summary>Matchs de la poule</summary>${g.rounds.map((r, ri) => `<div class="lgr"><h4>${f === 'suisse' ? 'Ronde' : 'Tour'} ${ri + 1}</h4>${r.matches.map(matchRow).join('')}</div>`).join('')}</details>`;
+    });
+    if (f === 'suisse' && !koOn) {
+      const g = L.groups[0], more = g.rounds.length < swissLimit(g.uids.length), cur = leagueMatches(g).every(m => m.winner);
+      if (more) html += `<div style="margin-top:1rem"><button class="primary" onclick="tourNextSwiss()" ${cur ? '' : 'disabled'}>➡ Générer la ronde suivante</button> ${cur ? '' : '<small class="help">Termine d\'abord les matchs de la ronde en cours.</small>'}</div>`;
+    }
+    if (done && !koOn) {
+      if (q >= 1 && tourQualified().length >= 2) html += `<div class="tchamp" style="margin-top:1rem">✅ Phase de poules terminée <button class="primary" onclick="tourStartFinals()">🏁 Lancer la phase finale (${tourQualified().length} qualifiés)</button></div>`;
+    }
+    return html + '</div>';
+  }
+
   // ----- tableau -----
   function tourDraw() {
+    if (isLeagueFmt()) { tourDrawLeague(); return; }
+    tour.league = null;
     const n = tour.deckUids.length, R = tRoundsCount(n), P = 2 ** R, byes = P - n;
     const J = [shuffled(tour.deckUids.filter(u => tour.owner[u] === 0)), shuffled(tour.deckUids.filter(u => tour.owner[u] === 1))];
     const byeDecks = [...J[0].splice(0, byes / 2), ...J[1].splice(0, byes / 2)];
@@ -3062,12 +3302,13 @@
   }
   function tourSetWinner(m, uid) {
     m.winner = uid;
+    if (m.lg) return;
     const next = tour.rounds[m.r + 1] && tour.rounds[m.r + 1][Math.floor(m.i / 2)];
     if (next) next[m.i % 2 === 0 ? 'a' : 'b'] = uid;
   }
-  const tourFind = id => tour.rounds && tour.rounds.flat().find(m => m.id === id);
+  const tourFind = id => (tour.rounds && tour.rounds.flat().find(m => m.id === id)) || allLeagueMatches().find(m => m.id === id);
   const tourWins = (m, uid) => m.games.filter(g => g.winner === uid).length;
-  const tourStarted = () => tour.rounds && tour.rounds.flat().some(m => m.games.length);
+  const tourStarted = () => (tour.rounds && tour.rounds.flat().some(m => m.games.length)) || allLeagueMatches().some(m => m.games.length);
 
   // ----- jeu : lancer un match / une manche -----
   function tourPlay(id) {
@@ -3075,13 +3316,18 @@
     if (!m || !m.a || !m.b || m.winner) return;
     if (game && !confirm('Une partie est déjà en cours. La remplacer ?')) return;
     const oa = tour.owner[m.a], ob = tour.owner[m.b];
-    if (oa === ob && !m.games.length) {
+    if (m.lg && !m.seat) {                       // poules : un deck prêté à l'autre joueur ne change pas de propriétaire
+      if (oa !== ob) m.seat = { [m.a]: oa, [m.b]: ob };
+      else { tourDialog(`<h2>${escapeEditorValue(tName(oa))} possède les deux decks</h2><p>Choisis le deck que tu joues : l'autre est prêté à <b>${escapeEditorValue(tName(1 - oa))}</b> pour ce match seulement.</p>`,
+        [m.a, m.b].map(u => ({ label: `${tDeck(u).name} (${tLeaderName(u)})`, run: () => { m.seat = { [u]: oa, [u === m.a ? m.b : m.a]: 1 - oa }; saveTour(); tourPlay(id); } }))); return; }
+    }
+    if (oa === ob && !m.games.length && !m.lg) {
       const other = 1 - oa;
       tourDialog(`<h2>${escapeEditorValue(tName(oa))} possède les deux decks</h2><p>Choisis le deck que tu joues : l'autre passe à <b>${escapeEditorValue(tName(other))}</b> pour la suite du tournoi.</p>`,
         [m.a, m.b].map(u => ({ label: `${tDeck(u).name} (${tLeaderName(u)})`, run: () => { tour.owner[u === m.a ? m.b : m.a] = other; saveTour(); tourPlay(id); } })));
       return;
     }
-    const seatOf = u => tour.owner[u];
+    const seatOf = u => m.lg ? m.seat[u] : tour.owner[u];
     const doStart = chooser => {
       const uids = [null, null];
       uids[seatOf(m.a)] = m.a; uids[seatOf(m.b)] = m.b;
@@ -3114,11 +3360,11 @@
     tourArchive();
     const m = tourFind(id), box = document.getElementById('tourAfterBox'), wa = tourWins(m, m.a), wb = tourWins(m, m.b);
     const dn = u => escapeEditorValue(tDeck(u) ? tDeck(u).name : tLeaderName(u)), score = `${dn(m.a)} <b>${wa}</b> – <b>${wb}</b> ${dn(m.b)}`;
-    const final = tour.rounds[tour.rounds.length - 1][0];
+    const champ = tourChampion();
     let html;
     if (m.winner) {
       html = `<h2>🏆 ${dn(m.winner)} remporte le match</h2><p>${score}</p>`
-        + (final.winner ? `<p class="champ">🏆 Champion du tournoi : ${dn(final.winner)}</p>` : '')
+        + (champ ? `<p class="champ">🏆 Champion du tournoi : ${dn(champ)}</p>` : (m.lg && tourLeagueDone() ? '<p class="champ">✅ Toutes les rencontres de poule sont jouées.</p>' : ''))
         + `<div><button class="primary" onclick="tourBackToPage()">💾 Sauvegarder et revenir au tournoi</button></div>`;
     } else {
       html = `<h2>Manche ${m.games.length} terminée</h2><p>${score}</p>`
@@ -3178,16 +3424,20 @@
 
   // un tournoi terminé est archivé avec les noms des decks / leaders (il reste lisible même si le deck est supprimé)
   function tourArchive() {
-    if (!tour.rounds) return false;
-    const R = tour.rounds.length, final = tour.rounds[R - 1][0];
-    if (!final.winner || tour.archivedId === tour.id) return false;
+    const champion = tourChampion();
+    if (!champion || tour.archivedId === tour.id) return false;
+    const R = tour.rounds ? tour.rounds.length : 0;
     const info = u => ({ uid: u, deck: tDeck(u) ? tDeck(u).name : u, leader: tLeaderName(u), set: tLeaderSet(u), aspect: tLeaderAspect(u), seat: tour.owner[u] });
     const rec = {
       id: tour.id || ('t_' + Date.now()), date: Date.now(), names: [tName(0), tName(1)], n: tour.deckUids.length,
-      bo: tour.cfg.bo, boFrom: tour.cfg.boFrom, champion: final.winner,
+      bo: tour.cfg.bo, boFrom: tour.cfg.boFrom, champion, format: tFormat(), lbo: tour.cfg.lbo === 3 ? 3 : 1,
       decks: Object.fromEntries(tour.deckUids.map(u => [u, info(u)])),
-      matches: tour.rounds.flat().filter(m => !m.bye && m.a && m.b).map(m => ({ round: tRoundName(R - m.r), left: R - m.r, a: m.a, b: m.b, winner: m.winner, bo: m.bo, games: m.games }))
+      matches: [
+        ...allLeagueMatches().filter(m => !m.bye && m.a && m.b).map(m => ({ round: `${tour.league.groups[m.g].name} · ${tFormat() === 'suisse' ? 'Ronde' : 'Tour'} ${m.r + 1}`, left: 0, group: tour.league.groups[m.g].name, a: m.a, b: m.b, winner: m.winner, bo: m.bo, games: m.games })),
+        ...(tour.rounds ? tour.rounds.flat().filter(m => !m.bye && m.a && m.b).map(m => ({ round: tRoundName(R - m.r), left: R - m.r, a: m.a, b: m.b, winner: m.winner, bo: m.bo, games: m.games })) : [])
+      ]
     };
+    if (tour.league) { rec.groups = tour.league.groups.map(g => ({ name: g.name, stand: leagueStand(g) })); rec.qualN = parseInt(tour.cfg.qual, 10) || 0; }
     tourHist = tourHist.filter(t => t.id !== rec.id);
     tourHist.push(rec);
     tour.archivedId = tour.id;
@@ -3196,7 +3446,7 @@
   }
   function tourDeleteHist(id) {
     if (!confirm('Supprimer ce tournoi de l\'historique ?')) return;
-    tourHist = tourHist.filter(t => t.id !== id); saveHist(); renderTournoi();
+    tourHist = tourHist.filter(t => t.id !== id); saveHist(); renderTournoi(); renderMatrix();
   }
 
   function tourStats() {
@@ -3207,7 +3457,7 @@
       Object.values(t.decks).forEach(i => rec(i).tournois++);
       rec(t.decks[t.champion]).titres++;
       pl.forEach((p, s) => { p.name = seatName[s]; });
-      pl[t.decks[t.champion].seat].t++;
+      if (pl[t.decks[t.champion].seat]) pl[t.decks[t.champion].seat].t++;
       t.matches.forEach(m => {
         const A = t.decks[m.a], B = t.decks[m.b];
         if (!m.winner) return;
@@ -3228,30 +3478,274 @@
   const barRow = (label, w, n, extra = '') => `<div class="sbar"><span class="sl">${label}${extra}</span><div class="sb"><i style="width:${pct(w, n)}%"></i></div><span class="sv">${pct(w, n)} % <small>(${w}/${n})</small></span></div>`;
 
   function renderTourHist() {
-    if (!tourHist.length) return '<div class="panel" style="margin-top:1.5rem"><h2>📊 Historique et statistiques</h2><p class="help">Aucun tournoi terminé pour l\'instant. Chaque tournoi est enregistré ici automatiquement dès que la finale est jouée.</p></div>';
+    if (!tourHist.length) return '<div class="panel" style="margin-top:1.5rem"><h2>📊 Historique et statistiques</h2><div style="margin:.4rem 0 .8rem"><button onclick="document.getElementById(\'tourCsv\').click()">📥 Importer un tournoi (CSV)</button><input type="file" id="tourCsv" accept=".csv,text/csv,text/plain" hidden onchange="tourImportFile(this)"></div><p class="help">Aucun tournoi terminé pour l\'instant. Chaque tournoi est enregistré ici automatiquement dès que la finale est jouée.</p></div>';
     const S = tourStats(), E = escapeEditorValue, asp = { H: 'Héroïsme', V: 'Infamie', N: 'Neutre' };
-    const list = [...tourHist].reverse().map(t => { const c = t.decks[t.champion]; return `<tr><td>${new Date(t.date).toLocaleDateString('fr-FR')}</td><td>${t.n} decks · ${t.bo === 3 ? 'BO3' : 'BO1'}</td><td>🏆 <b>${E(c.deck)}</b> <small>${E(c.leader)} · ${E(t.names[c.seat])}</small></td><td><button class="danger" onclick="tourDeleteHist('${E(t.id)}')" aria-label="Supprimer">✕</button></td></tr>`; }).join('');
+    const list = [...tourHist].reverse().map(t => { const c = t.decks[t.champion]; return `<tr class="hrow" onclick="tourViewHist('${E(t.id)}')"><td>${new Date(t.date).toLocaleDateString('fr-FR')}</td><td>${t.n} decks · ${t.format && t.format !== 'ko' ? E(FORMATS[t.format] || '') : (t.bo === 3 ? 'BO3' : 'BO1')}</td><td>🏆 <b>${E(c.deck)}</b> <small>${E(c.leader || '')}${t.names[c.seat] ? ' · ' + E(t.names[c.seat]) : ''}</small></td><td><button onclick="event.stopPropagation();tourViewHist('${E(t.id)}')">👁 Tableau</button> <button class="danger" onclick="event.stopPropagation();tourDeleteHist('${E(t.id)}')" aria-label="Supprimer">✕</button></td></tr>`; }).join('');
     return `<div class="panel" style="margin-top:1.5rem"><h2>📊 Historique et statistiques des tournois</h2>
+      <div style="margin:.4rem 0 .8rem"><button onclick="document.getElementById(\'tourCsv\').click()">📥 Importer un tournoi (CSV)</button><input type="file" id="tourCsv" accept=".csv,text/csv,text/plain" hidden onchange="tourImportFile(this)"></div>
       <p class="help">${tourHist.length} tournoi(s) terminé(s).</p>
       <div class="tgrid2">
-        <div><h3>🏆 Joueurs</h3>${S.pl.map((p, i) => barRow(E(p.name || tName(i)), p.w, p.m, ` <small>· ${p.t} titre(s)</small>`)).join('')}
+        <div><h3>🏆 Joueurs</h3>${S.pl.map((p, i) => (p.m || p.t) ? barRow(E(p.name || tName(i)), p.w, p.m, ` <small>· ${p.t} titre(s)</small>`) : '').join('')}
           <h3 style="margin-top:1rem">Héroïsme / Infamie</h3>${Object.entries(S.asp).filter(([, v]) => v[0]).map(([k, v]) => barRow(asp[k], v[1], v[0])).join('') || '<p class="help">—</p>'}
           <h3 style="margin-top:1rem">Sets des leaders</h3>${Object.entries(S.sets).sort((a, b) => pct(b[1][1], b[1][0]) - pct(a[1][1], a[1][0])).map(([k, v]) => barRow(E(k), v[1], v[0])).join('')}</div>
         <div><h3>🃏 Decks</h3><div class="table-container"><table><thead><tr><th>Deck</th><th>Tournois</th><th>Titres</th><th>Finales</th><th>Matchs</th><th>Manches</th></tr></thead><tbody>
           ${S.decks.map(d => `<tr><td><b>${E(d.deck)}</b><br><small>${E(d.leader)}</small></td><td>${d.tournois}</td><td>${d.titres ? '🏆 ' + d.titres : '—'}</td><td>${d.finales}</td><td>${d.mw}-${d.m - d.mw} <small>(${pct(d.mw, d.m)} %)</small></td><td>${d.gw}-${d.g - d.gw}</td></tr>`).join('')}
         </tbody></table></div></div></div>
-      <h3 style="margin-top:1rem">Historique</h3><div class="table-container"><table><thead><tr><th>Date</th><th>Format</th><th>Champion</th><th></th></tr></thead><tbody>${list}</tbody></table></div></div>`;
+      <h3 style="margin-top:1rem">Historique <small style="font-weight:400">— touche un tournoi pour voir son tableau</small></h3><div class="table-container"><table><thead><tr><th>Date</th><th>Format</th><th>Champion</th><th></th></tr></thead><tbody>${list}</tbody></table></div></div>`;
+  }
+
+  // ----- import d'un tournoi depuis un CSV (MatchID;Equipe;Nom;M1;M2;M3;ManchesGagnees) : les scores sont les PV restants des bases -----
+  const normName = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s*[-–—:,].*$/, '').replace(/[^a-z0-9]/g, '');
+  function lev(a, b) {
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+  const nameSim = (a, b) => a === b ? 1 : 1 - lev(a, b) / Math.max(a.length, b.length, 1);
+
+  // 1) lecture du CSV
+  function tourCsvRead(text) {
+    const rows = text.replace(/^﻿/, '').split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => l.split(';').map(x => x.trim()));
+    const head = (rows.shift() || []).map(h => h.toLowerCase());
+    if (head[0] !== 'matchid' || head.length < 6) throw new Error('Format inattendu : il faut les colonnes MatchID;Equipe;Nom;M1;M2;M3;ManchesGagnees');
+    const LEFT = { f: 1, s: 2, q: 3, h: 4, p: 5, t: 6 }, byId = new Map();
+    rows.forEach(r => {
+      const m = /^([a-z]+)(\d+)$/i.exec(r[0]);
+      if (!m || !LEFT[m[1].toLowerCase()]) throw new Error('Identifiant de match inconnu : ' + r[0]);
+      const e = byId.get(r[0]) || { id: r[0], left: LEFT[m[1].toLowerCase()], num: +m[2], t: [] };
+      e.t[(+r[1] || 1) - 1] = { name: r[2], sc: [r[3], r[4], r[5]], won: +r[6] || 0 };
+      byId.set(r[0], e);
+    });
+    const ms = [...byId.values()];
+    if (ms.some(m => !m.t[0] || !m.t[1])) throw new Error('Un match n\'a pas ses deux équipes.');
+    return { ms, names: [...new Set(ms.flatMap(m => m.t.map(x => x.name)))] };
+  }
+  // 2) reconnaissance automatique : d'abord le nom du deck, puis le leader (tolère accents, sous-titre, petites fautes)
+  function tourAutoPick(names) {
+    const cand = decks.filter(tLeaderItem), pairs = [];
+    names.forEach(n => cand.forEach(d => pairs.push([Math.max(nameSim(normName(n), normName(d.name)), 0.95 * nameSim(normName(n), normName(tLeaderItem(d).name))), n, d])));
+    pairs.sort((x, y) => y[0] - x[0]);
+    const pick = Object.fromEntries(names.map(n => [n, null])), used = new Set();
+    pairs.forEach(([s, n, d]) => { if (s >= 0.72 && !pick[n] && !used.has(d.uid)) { pick[n] = d.uid; used.add(d.uid); } });
+    return pick;
+  }
+  // 3) construction de l'enregistrement du tournoi d'après les liens choisis
+  function tourBuild(P, pick, dateMs, text) {
+    const info = {}, uidOf = {}, hpOf = {};
+    P.names.forEach((n, k) => {
+      const d = decks.find(x => x.uid === pick[n] && tLeaderItem(x));
+      if (d) { const uid = d.uid; uidOf[n] = uid; hpOf[uid] = deckBase(d).hp || 30; info[uid] = { uid, deck: d.name, leader: tLeaderItem(d).name, set: tLeaderSet(uid), aspect: tLeaderAspect(uid), seat: null, src: n }; }
+      else {
+        const uid = 'imp_' + k, c = collection.find(x => normName(x.name) === normName(n)), a = (c && c.aspects) || [];
+        uidOf[n] = uid; hpOf[uid] = 30;
+        info[uid] = { uid, deck: n, leader: c ? c.name : '', set: c ? c.set : '?', aspect: a.includes('Heroism') ? 'H' : a.includes('Villainy') ? 'V' : 'N', seat: null, src: n };
+      }
+    });
+    const matches = [...P.ms].sort((x, y) => y.left - x.left || x.num - y.num).map(m => {
+      const A = uidOf[m.t[0].name], B = uidOf[m.t[1].name], games = [];
+      for (let k = 0; k < 3; k++) {
+        const sa = m.t[0].sc[k], sb = m.t[1].sc[k];
+        if (sa === undefined || sb === undefined || sa === '' || sb === '') continue;
+        const ra = +sa || 0, rb = +sb || 0;
+        if (ra === rb) continue;                                       // pas de vainqueur lisible : manche ignorée
+        games.push({ winner: ra > rb ? A : B, dmg: { [A]: Math.max(0, hpOf[A] - ra), [B]: Math.max(0, hpOf[B] - rb) } });   // PV restants -> dégâts subis
+      }
+      const wa = games.filter(g => g.winner === A).length, wb = games.length - wa;
+      const winner = wa > wb ? A : wb > wa ? B : (m.t[0].won > m.t[1].won ? A : m.t[1].won > m.t[0].won ? B : null);
+      return { round: tRoundName(m.left), left: m.left, a: A, b: B, winner, bo: 3, games };
+    });
+    const fin = matches.find(m => m.left === 1);
+    if (!fin || !fin.winner) throw new Error('Pas de finale avec un vainqueur dans ce fichier.');
+    let h = 5381; for (let i = 0; i < text.length; i++) h = ((h << 5) + h + text.charCodeAt(i)) >>> 0;
+    return { id: 'imp_' + h, date: dateMs, names: ['Joueur 1', 'Joueur 2'], n: P.names.length, bo: 3, boFrom: 'start', champion: fin.winner, decks: info, matches, imported: true, csv: text, picks: pick };
+  }
+
+  // 4) fenêtre « relier les decks » (à l'import, ou plus tard depuis le tableau du tournoi)
+  function tourLinkDialog(P, pick, onOk, onCancel) {
+    const E = escapeEditorValue, cand = decks.filter(tLeaderItem);
+    const opts = n => `<option value="">— garder « ${E(n)} » tel quel —</option>` + [...cand].sort((a, b) => nameSim(normName(n), normName(b.name)) - nameSim(normName(n), normName(a.name))).map(d => `<option value="${E(d.uid)}" ${pick[n] === d.uid ? 'selected' : ''}>${E(d.name)} — ${E(tLeaderItem(d).name)}</option>`).join('');
+    const row = n => `<tr class="${pick[n] ? '' : 'lk-warn'}"><td><b>${E(n)}</b>${pick[n] ? ' <small style="color:#6ee7a8">✔ reconnu</small>' : ' <small style="color:#ffb02e">non reconnu</small>'}</td><td><select data-lk="${E(n)}">${opts(n)}</select></td></tr>`;
+    const unk = P.names.filter(n => !pick[n]), ok = P.names.filter(n => pick[n]);
+    const box = document.getElementById('tourViewBox');
+    box.innerHTML = `<div class="tv-head"><h2>🔗 Relier les decks du fichier <small>${ok.length} reconnu(s), ${unk.length} à vérifier</small></h2></div>
+      <p class="help">Pour chaque nom du fichier, choisis le deck de ton appli qui correspond, ou garde le nom tel quel. Tu peux aussi corriger un lien reconnu automatiquement.</p>
+      <div class="table-container"><table class="lk"><thead><tr><th>Dans le fichier</th><th>Deck de l'appli</th></tr></thead><tbody>${unk.map(row).join('')}${ok.map(row).join('')}</tbody></table></div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0"><button class="primary" id="lkOk">✔ Valider</button><button id="lkCancel">Annuler</button></div>`;
+    document.getElementById('tourView').classList.add('open');
+    document.getElementById('lkCancel').onclick = () => { document.getElementById('tourView').classList.remove('open'); if (onCancel) onCancel(); };
+    document.getElementById('lkOk').onclick = () => {
+      const np = {}, seen = {};
+      box.querySelectorAll('select[data-lk]').forEach(s => { np[s.dataset.lk] = s.value || null; });
+      for (const [n, u] of Object.entries(np)) if (u) { if (seen[u]) { alert(`« ${seen[u]} » et « ${n} » sont reliés au même deck : un deck ne peut représenter qu'un seul nom.`); return; } seen[u] = n; }
+      onOk(np);
+    };
+  }
+
+  function tourImportFile(input) {
+    const f = input.files && input.files[0]; input.value = '';
+    if (!f) return;
+    const go = text => {
+      let P; try { P = tourCsvRead(text); } catch (e) { alert('Import impossible : ' + e.message); return; }
+      const finish = pick => {
+        document.getElementById('tourView').classList.remove('open');
+        const t = new Date(), today = String(t.getDate()).padStart(2, '0') + '/' + String(t.getMonth() + 1).padStart(2, '0') + '/' + t.getFullYear();
+        const ans = prompt('Date de ce tournoi (JJ/MM/AAAA) :', today);
+        if (ans === null) return;
+        const m = /^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/.exec(ans.trim());
+        try {
+          const rec = tourBuild(P, pick, m ? new Date(+m[3], +m[2] - 1, +m[1], 12).getTime() : Date.now(), text);
+          tourHist = tourHist.filter(x => x.id !== rec.id); tourHist.push(rec); saveHist();
+          renderTournoi(); renderMatrix();
+          const linked = Object.values(pick).filter(Boolean).length;
+          showToast(`✅ Tournoi importé : ${rec.n} decks, ${rec.matches.length} matchs, champion « ${rec.decks[rec.champion].deck} » (${linked} deck(s) reliés).`);
+        } catch (e) { alert('Import impossible : ' + e.message); }
+      };
+      const pick = tourAutoPick(P.names);
+      if (Object.values(pick).some(v => !v)) tourLinkDialog(P, pick, finish); else finish(pick);   // des decks non reconnus : on te laisse les relier
+    };
+    if (f.text) f.text().then(go); else { const rd = new FileReader(); rd.onload = () => go(rd.result); rd.readAsText(f); }
+  }
+  function tourRelink(id) {                                // depuis le tableau d'un tournoi importé
+    const rec = tourHist.find(t => t.id === id); if (!rec || !rec.csv) return;
+    const P = tourCsvRead(rec.csv), pick = Object.fromEntries(P.names.map(n => [n, (rec.picks && rec.picks[n]) || null]));
+    tourLinkDialog(P, pick, np => {
+      const nr = tourBuild(P, np, rec.date, rec.csv);
+      tourHist = tourHist.map(t => t.id === id ? nr : t); saveHist();
+      renderTournoi(); renderMatrix(); tourViewHist(nr.id);
+    }, () => tourViewHist(id));
+  }
+
+  // ----- matrice deck contre deck (parties libres + manches de tournoi) -----
+  let matrixSrc = 'all', matrixSort = 'pct';
+  function matrixData() {
+    const M = {}, tot = {};
+    const add = (a, b, win) => { const c = (M[a] = M[a] || {})[b] = M[a][b] || { w: 0, l: 0 }; win ? c.w++ : c.l++; const t = tot[a] = tot[a] || { w: 0, l: 0 }; win ? t.w++ : t.l++; };
+    if (matrixSrc !== 'tour') matches.forEach(m => { const a = m.players[0].deck, b = m.players[1].deck; if (a === b) return; add(a, b, m.winner === 0); add(b, a, m.winner === 1); });
+    if (matrixSrc !== 'free') tourHist.forEach(t => t.matches.forEach(mm => {
+      const A = t.decks[mm.a].deck, B = t.decks[mm.b].deck; if (A === B) return;
+      mm.games.forEach(g => { add(A, B, g.winner === mm.a); add(B, A, g.winner === mm.b); });
+    }));
+    const n = k => tot[k].w + tot[k].l, r = k => tot[k].w / n(k);
+    const cmp = { pct: (x, y) => r(y) - r(x) || tot[y].w - tot[x].w || n(y) - n(x), wins: (x, y) => tot[y].w - tot[x].w || r(y) - r(x) || n(y) - n(x), games: (x, y) => n(y) - n(x) || r(y) - r(x) }[matrixSort] || (() => 0);
+    const order = Object.keys(tot).sort((x, y) => cmp(x, y) || x.localeCompare(y));
+    return { M, tot, order };
+  }
+  function renderMatrix() {
+    const box = document.getElementById('matrixBox'); if (!box) return;
+    const E = escapeEditorValue, { M, tot, order } = matrixData();
+    const sel = `<select onchange="matrixSrc=this.value;renderMatrix()" aria-label="Source des données"><option value="all"${matrixSrc === 'all' ? ' selected' : ''}>Tout (parties libres + tournois)</option><option value="free"${matrixSrc === 'free' ? ' selected' : ''}>Parties libres</option><option value="tour"${matrixSrc === 'tour' ? ' selected' : ''}>Tournois</option></select>`;
+    const sort = `<select onchange="matrixSort=this.value;renderMatrix()" aria-label="Classement des decks"><option value="pct"${matrixSort === 'pct' ? ' selected' : ''}>Classer par % de victoire</option><option value="wins"${matrixSort === 'wins' ? ' selected' : ''}>Classer par nombre de victoires</option><option value="games"${matrixSort === 'games' ? ' selected' : ''}>Classer par nombre de matchs joués</option></select>`;
+    if (!order.length) { box.innerHTML = `<div class="panel" style="margin-top:1.5rem"><h2>🧮 Matrice deck contre deck</h2>${sel}<p class="help">Pas encore de données : joue des parties ou importe un tournoi.</p></div>`; return; }
+    const cell = (a, b) => {
+      if (a === b) return '<td class="mx-self">·</td>';
+      const c = M[a] && M[a][b]; if (!c) return '<td class="mx-none"></td>';
+      const p = c.w / (c.w + c.l), hue = Math.round(p * 120), alpha = (0.18 + Math.abs(p - 0.5) * 0.55).toFixed(2);
+      return `<td style="background:hsla(${hue},70%,45%,${alpha})" title="${E(a)} contre ${E(b)} : ${c.w} victoire(s), ${c.l} défaite(s)">${c.w}-${c.l}</td>`;
+    };
+    box.innerHTML = `<div class="panel" style="margin-top:1.5rem"><h2>🧮 Matrice deck contre deck</h2>
+      <p class="help">Lis chaque ligne : le deck de gauche contre le deck de la colonne, en victoires-défaites (manches ou parties). Vert = il gagne souvent, rouge = il perd souvent.</p>${sel} ${sort}
+      <div class="table-container mx-wrap"><table class="mx"><thead><tr><th class="mx-name">Deck</th>${order.map(b => `<th class="mx-col"><span>${E(b.length > 16 ? b.slice(0, 15) + '…' : b)}</span></th>`).join('')}<th>Total</th></tr></thead><tbody>
+      ${order.map(a => `<tr><th class="mx-name" style="cursor:pointer" title="Voir la fiche du deck" onclick="openDeckByName(this.dataset.n)" data-n="${E(a)}">${E(a)}</th>${order.map(b => cell(a, b)).join('')}<td class="mx-tot"><b>${pct(tot[a].w, tot[a].w + tot[a].l)} %</b><br><small>${tot[a].w}-${tot[a].l}</small></td></tr>`).join('')}
+      </tbody></table></div></div>`;
+  }
+
+  // hauteur d'une case du tableau : assez grande pour la plus haute carte, puis doublée à chaque tour (les traits tombent alors juste)
+  function fitBracket(scope) {
+    scope.querySelectorAll('.tbracket').forEach(br => {
+      let h = 0;
+      br.querySelectorAll('.tcolumn').forEach((col, c) => col.querySelectorAll('.match').forEach(m => { h = Math.max(h, (m.offsetHeight + 16) / 2 ** c); }));
+      if (h) br.style.setProperty('--h', Math.ceil(h) + 'px');
+    });
+  }
+  // ----- tableau d'un tournoi passé (relecture) -----
+  function histRounds(rec) {
+    const ko = rec.matches.filter(m => m.left >= 1); if (!ko.length) return [];
+    const R = Math.max(...ko.map(m => m.left)), rounds = Array.from({ length: R }, (_, r) => Array(2 ** (R - 1 - r)).fill(null)), used = new Set();
+    const fill = (r, slot, uid) => {
+      const m = rec.matches.find(x => x.left === R - r && x.winner === uid && !used.has(x));
+      if (m) { used.add(m); rounds[r][slot] = m; if (r > 0) { fill(r - 1, 2 * slot, m.a); fill(r - 1, 2 * slot + 1, m.b); } }
+      else rounds[r][slot] = { bye: true, a: uid, winner: uid, games: [], bo: 1 };   // qualifié d'office
+    };
+    fill(R - 1, 0, rec.champion);
+    rounds.forEach(rd => rd.forEach((m, k) => { if (!m) rd[k] = { empty: true, games: [], bo: 1 }; }));
+    return rounds;
+  }
+  function histLeagueHtml(rec) {
+    if (!rec.groups) return '';
+    const E = escapeEditorValue, nm = u => ({ deck: rec.decks[u] ? rec.decks[u].deck : u, sub: rec.decks[u] ? (rec.decks[u].leader || '') : '' });
+    return rec.groups.map(g => {
+      const ms = rec.matches.filter(m => m.group === g.name), rounds = [...new Set(ms.map(m => m.round))];
+      return `<h3 style="margin:1rem 0 .4rem">${E(g.name)}</h3>${leagueTableHtml(g.stand, rec.qualN || 0, nm)}
+        <details><summary>Matchs de la poule</summary>${rounds.map(r => `<div class="lgr"><h4>${E(r.split(' · ')[1] || r)}</h4>${ms.filter(m => m.round === r).map(m => `<div class="lgm done"><span class="lgn ${m.winner === m.a ? 'won' : 'lost'}">${E(nm(m.a).deck)}</span><span class="lgs">${m.games.filter(x => x.winner === m.a).length} – ${m.games.filter(x => x.winner === m.b).length}</span><span class="lgn ${m.winner === m.b ? 'won' : 'lost'}">${E(nm(m.b).deck)}</span><span></span></div>`).join('')}</div>`).join('')}</details>`;
+    }).join('');
+  }
+  function histBracketHtml(rec, mid = '') {
+    const E = escapeEditorValue, all = histRounds(rec), R = all.length;
+    if (!all.length) { const c = rec.decks[rec.champion]; return `<div class="tchamp">🏆 Champion : <b>${E(c.deck)}</b> <span>${E(c.leader || '')}</span></div>${mid}`; }
+    const r0 = Math.max(0, all.findIndex(rd => rd.some(m => !m.bye && !m.empty))), rounds = all.slice(r0);   // pas de colonnes vides (ex. seizièmes sans match)
+    const row = (m, u) => {
+      if (!u) return '<div class="trow"><div class="tn tbd"><b>—</b></div></div>';
+      const i = rec.decks[u], seat = i.seat != null ? i.seat : null;
+      const cells = m.bye ? '' : Array.from({ length: m.bo === 3 ? 3 : 1 }, (_, g) => { const gm = m.games[g]; return `<span class="tcell ${gm ? (gm.winner === u ? 'win' : 'lose') : ''}">${gm ? gm.dmg[u] : ''}</span>`; }).join('');
+      return `<div class="trow ${m.winner === u ? 'won' : ''} ${m.winner && m.winner !== u ? 'lost' : ''} ${seat != null ? 'seat' + seat : ''}"><div class="tn"><b>${E(i.deck)}</b><small>${E(i.leader || '')}${seat != null && rec.names[seat] ? ' · ' + E(rec.names[seat]) : ''}</small></div><span class="tcells">${cells}</span></div>`;
+    };
+    const wins = (m, u) => m.games.filter(g => g.winner === u).length;
+    const cols = rounds.map((round, k) => {
+      const r = k + r0, real = round.filter(m => !m.bye && !m.empty), bo3 = real.some(m => m.bo === 3);
+      return `<div class="tcolumn"><h3>${tRoundName(R - r)}<small>${bo3 ? 'BO3' : 'BO1'}</small></h3>${round.map(m => `<div class="mw" style="--k:${2 ** k}"><div class="match ${m.winner ? 'done' : ''}">${m.empty ? '' : m.bye ? `<div class="tbye">Qualifié d'office</div>${row(m, m.a)}` : row(m, m.a) + row(m, m.b)}
+        ${m.games.length && !m.bye ? `<div class="tscore">${wins(m, m.a)} – ${wins(m, m.b)}</div>` : ''}</div></div>`).join('')}</div>`;
+    }).join('');
+    const c = rec.decks[rec.champion];
+    return `<div class="tchamp">🏆 Champion : <b>${E(c.deck)}</b> <span>${E(c.leader || '')}${c.seat != null && rec.names[c.seat] ? ' · ' + E(rec.names[c.seat]) : ''}</span></div>${mid}<div class="tbracket">${cols}</div>`;
+  }
+  function tourViewHist(id) {
+    const rec = tourHist.find(t => t.id === id); if (!rec) return;
+    const E = escapeEditorValue;
+    document.getElementById('tourViewBox').innerHTML = `<div class="tv-head"><h2>🏆 Tournoi du ${new Date(rec.date).toLocaleDateString('fr-FR')} <small>${rec.n} decks · ${rec.bo === 3 ? 'BO3' : 'BO1'}${rec.imported ? ' · importé' : ''}</small></h2><span>${rec.imported && rec.csv ? `<button onclick="tourRelink('${E(rec.id)}')">🔗 Relier les decks</button> ` : ''}<button onclick="document.getElementById('tourView').classList.remove('open')">✕ Fermer</button></span></div>
+      <p class="help">Les chiffres sous chaque deck sont les dégâts subis par sa base à chaque manche (30 = base détruite).</p>${histBracketHtml(rec, histLeagueHtml(rec))}`;
+    document.getElementById('tourView').classList.add('open');
+    document.getElementById('tourViewBox').scrollTop = 0;
+    fitBracket(document.getElementById('tourViewBox'));
   }
 
   // ----- page tournoi -----
   function tourSet(path, value) {
     const c = tour.cfg;
     if (path === 'n') c.n = parseInt(value, 10) || 2;
-    else if (path === 'bo') c.bo = parseInt(value, 10);
+    else if (path === 'bo' || path === 'lbo' || path === 'groups' || path === 'qual' || path === 'swissRounds' || path === 'perSet') c[path] = parseInt(value, 10) || 0;
+    else if (path === 'format') {
+      c.format = value;
+      if (value === 'set') c.pickMode = 'setdraw'; else if (c.pickMode === 'setdraw') c.pickMode = 'random';
+      c.qual = value === 'suisse' ? 4 : value === 'ko' ? c.qual : 2;
+      if (value === 'poules' && !c.groups) c.groups = 2;
+    }
     else if (path.startsWith('name')) c.names[+path.slice(4)] = String(value).trim();
     else c[path] = value;
-    if (['n', 'pickMode'].includes(path)) { tour.deckUids = []; tour.owner = {}; tour.draft = null; tour.rounds = null; }
+    if (['n', 'pickMode', 'format', 'perSet'].includes(path)) { tour.deckUids = []; tour.owner = {}; tour.draft = null; tour.rounds = null; tour.league = null; }
     saveTour(); renderTournoi();
+  }
+  function tourToggleSet(k) {
+    const c = tour.cfg; c.sets = c.sets || [];
+    const i = c.sets.indexOf(k); if (i >= 0) c.sets.splice(i, 1); else c.sets.push(k);
+    tour.deckUids = []; tour.owner = {}; tour.draft = null; tour.rounds = null; tour.league = null;
+    saveTour(); renderTournoi();
+  }
+  // contrôle des réglages d'un tournoi en poules / suisse / intra-set ; renvoie un message d'erreur ou ''
+  function tourCheckLeague() {
+    const c = tour.cfg, f = tFormat(), n = tour.deckUids.length;
+    if (f === 'set') {
+      const by = {}; tour.deckUids.forEach(u => (by[tLeaderSet(u)] = by[tLeaderSet(u)] || []).push(u));
+      const lone = Object.entries(by).filter(([, v]) => v.length < 2).map(([k]) => k);
+      if (Object.keys(by).length < 1 || lone.length) return `Il faut au moins 2 decks par set (set seul : ${lone.join(', ') || '—'}).`;
+      c.groups = Object.keys(by).length;
+    } else if (f === 'suisse') { if (n < 4) return 'La ronde suisse demande au moins 4 decks.'; c.groups = 1; }
+    else { c.groups = Math.max(1, Math.min(c.groups || 1, Math.floor(n / 2))); }
+    const minSize = f === 'set' ? Math.min(...Object.values(tour.deckUids.reduce((a, u) => (a[tLeaderSet(u)] = (a[tLeaderSet(u)] || 0) + 1, a), {}))) : Math.floor(n / c.groups);
+    c.qual = Math.min(c.qual || 0, minSize);
+    if (c.groups > 1 && c.qual < 1) c.qual = 1;
+    if (c.groups === 1 && c.qual === 1) c.qual = 0;
+    return '';
   }
   function tourToggleDeck(uid) {
     const i = tour.deckUids.indexOf(uid);
@@ -3261,9 +3755,11 @@
   }
   function tourValidateStep1() {
     if (tour.cfg.pickMode !== 'manual' && !tour.deckUids.length) tourPickDecks();
+    if (tour.cfg.pickMode === 'setdraw' && !(tour.cfg.sets || []).length) { showToast('Choisis au moins un set.'); return; }
     if (tour.deckUids.length < 2 || tour.deckUids.length % 2) { showToast('Il faut un nombre pair de decks (au moins 2).'); return; }
     tour.cfg.n = tour.deckUids.length;
-    tour.owner = {}; tour.draft = null; tour.rounds = null;
+    if (isLeagueFmt()) { const err = tourCheckLeague(); if (err) { showToast(err); return; } }
+    tour.owner = {}; tour.draft = null; tour.rounds = null; tour.league = null;
     if (tour.cfg.assign === 'random') tourAssignRandom();
     if (tour.cfg.assign === 'draft') tourStartDraft();
     tour.step = 2; saveTour(); renderTournoi();
@@ -3274,7 +3770,7 @@
   }
   function tourBack(step) {
     if (tourStarted() && !confirm('Des manches ont déjà été jouées : revenir en arrière efface le tableau. Continuer ?')) return;
-    tour.step = step; tour.rounds = null; if (step === 1) { tour.owner = {}; tour.draft = null; }
+    tour.step = step; tour.rounds = null; tour.league = null; if (step === 1) { tour.owner = {}; tour.draft = null; }
     saveTour(); renderTournoi();
   }
   function tourReset() {
@@ -3292,26 +3788,41 @@
   function renderTournoi() {
     const root = document.getElementById('tourRoot'); if (!root) return;
     const c = tour.cfg, max = tourEvenN();
-    const steps = ['1 · Configuration', '2 · Répartition', '3 · Tableau'].map((s, i) => `<span class="tstep ${tour.step === i + 1 ? 'on' : tour.step > i + 1 ? 'done' : ''}">${s}</span>`).join('');
+    const steps = ['1 · Configuration', '2 · Répartition', '3 · Tournoi'].map((s, i) => `<span class="tstep ${tour.step === i + 1 ? 'on' : tour.step > i + 1 ? 'done' : ''}">${s}</span>`).join('');
     let html = `<div class="tsteps">${steps}<button class="danger" style="margin-left:auto" onclick="tourReset()">♻ Nouveau tournoi</button></div>`;
 
     if (tour.step === 1) {
-      const R = tRoundsCount(c.n), bofrom = [['start', 'Dès le début'], ['r4', 'À partir des huitièmes'], ['r3', 'À partir des quarts'], ['r2', 'À partir des demi-finales'], ['r1', 'Finale uniquement']].filter(([k]) => k === 'start' || (BO_FROM[k] <= R));
+      const f = tFormat(), lg = f !== 'ko';
+      const nDecks = tour.deckUids.length || c.n;
+      const gcount = f === 'set' ? new Set(tour.deckUids.map(tLeaderSet)).size || (c.sets || []).length : f === 'suisse' ? 1 : Math.max(1, c.groups || 1);
+      const Rk = lg ? tRoundsCount(Math.max(2, (c.qual || 0) * gcount)) : tRoundsCount(c.n);
+      const R = Rk, bofrom = [['start', 'Dès le début'], ['r4', 'À partir des huitièmes'], ['r3', 'À partir des quarts'], ['r2', 'À partir des demi-finales'], ['r1', 'Finale uniquement']].filter(([k]) => k === 'start' || (BO_FROM[k] <= R));
       const ns = []; for (let n = 2; n <= max; n += 2) ns.push(n);
-      const pm = [['random', 'Aléatoire complet'], ['hv', 'Équilibrer Héroïsme / Infamie (leader)'], ['sets', 'Équilibrer les sets (leader)'], ['manual', 'Je choisis moi-même']];
-      html += `<div class="panel"><h2>1. Decks du tournoi</h2>
+      const pm = f === 'set' ? [['setdraw', 'Tirage dans les sets choisis'], ['manual', 'Je choisis moi-même']] : [['random', 'Aléatoire complet'], ['hv', 'Équilibrer Héroïsme / Infamie (leader)'], ['sets', 'Équilibrer les sets (leader)'], ['manual', 'Je choisis moi-même']];
+      const setsAvail = [...new Set(tEligible().map(d => tLeaderSet(d.uid)))].sort((a, b) => KNOWN_SETS.indexOf(a) - KNOWN_SETS.indexOf(b)).map(k => [k, tEligible().filter(d => tLeaderSet(d.uid) === k).length]).filter(([, n]) => n >= 2);
+      const msz = Math.max(1, Math.floor(nDecks / Math.max(1, gcount))), quals = (gcount > 1 ? [1, 2, 3, 4] : [0, 2, 4, 8]).filter(v => v <= Math.max(msz, gcount > 1 ? 1 : 2));
+      const fmtPanel = `<div class="panel"><h2>Format du tournoi</h2><div class="tgrid"><label>Type<br><select onchange="tourSet('format', this.value)">${Object.entries(FORMATS).map(([k, l]) => `<option value="${k}" ${f === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        ${f === 'poules' ? `<label>Nombre de poules<br><select onchange="tourSet('groups', this.value)">${[1, 2, 3, 4, 5, 6, 8].map(g => `<option value="${g}" ${c.groups === g ? 'selected' : ''}>${g === 1 ? '1 (championnat : tous contre tous)' : g}</option>`).join('')}</select></label>` : ''}
+        ${f === 'suisse' ? `<label>Nombre de rondes<br><select onchange="tourSet('swissRounds', this.value)"><option value="0" ${!c.swissRounds ? 'selected' : ''}>Automatique</option>${[2, 3, 4, 5, 6, 7].map(g => `<option value="${g}" ${c.swissRounds === g ? 'selected' : ''}>${g}</option>`).join('')}</select></label>` : ''}
+        ${lg ? `<label>Qualifiés pour la phase finale${gcount > 1 ? ' (par poule)' : ''}<br><select onchange="tourSet('qual', this.value)">${quals.map(v => `<option value="${v}" ${c.qual === v ? 'selected' : ''}>${v === 0 ? 'Aucun : le 1er du classement gagne' : v}</option>`).join('')}</select></label>` : ''}</div>
+        <p class="help" style="margin-top:.6rem">${{ ko: 'Un seul match perdu et le deck est éliminé.', poules: 'Chaque deck affronte tous les autres de sa poule ; les meilleurs se retrouvent ensuite dans un tableau final.', suisse: 'Pas d\'élimination : à chaque ronde on oppose des decks aux résultats proches, sans rejouer le même adversaire.', set: 'Une poule par set de leader (tous les decks du même set s\'affrontent), puis un tableau final entre les meilleurs de chaque set.' }[f]}</p></div>`;
+      html += fmtPanel + `<div class="panel"><h2>1. Decks du tournoi</h2>
         <p class="help">${tEligible().length} decks utilisables (avec un leader).</p>
         <div class="tgrid"><label>Joueur 1<br><input value="${escapeEditorValue(tName(0))}" onchange="tourSet('name0', this.value)"></label><label>Joueur 2<br><input value="${escapeEditorValue(tName(1))}" onchange="tourSet('name1', this.value)"></label></div>
         <div class="tgrid" style="margin-top:.8rem">
-          ${c.pickMode === 'manual' ? '' : `<label>Nombre de decks (pair)<br><select onchange="tourSet('n', this.value)">${ns.map(n => `<option ${n === c.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`}
+          ${c.pickMode === 'manual' || c.pickMode === 'setdraw' ? '' : `<label>Nombre de decks (pair)<br><select onchange="tourSet('n', this.value)">${ns.map(n => `<option ${n === c.n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`}
           <label>Choix des decks<br><select onchange="tourSet('pickMode', this.value)">${pm.map(([k, l]) => `<option value="${k}" ${c.pickMode === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
-        ${c.pickMode === 'manual'
+        ${c.pickMode === 'setdraw'
+          ? `<p class="help" style="margin-top:.8rem">Sets proposés (au moins 2 decks avec un leader de ce set) :</p><div class="tdecks small">${setsAvail.map(([k, n]) => `<div class="tdeck pick ${(c.sets || []).includes(k) ? 'sel' : ''}" onclick="tourToggleSet('${k}')"><b>${escapeEditorValue(k)}</b><span>${n} decks disponibles</span></div>`).join('') || '<p class="help">Aucun set n\'a 2 decks ou plus.</p>'}</div>
+            <div class="tgrid" style="margin-top:.8rem"><label>Decks tirés par set<br><select onchange="tourSet('perSet', this.value)">${[2, 3, 4, 5, 6].map(v => `<option ${c.perSet === v ? 'selected' : ''}>${v}</option>`).join('')}</select></label></div>
+            <div style="margin:.8rem 0"><button onclick="tourPickDecks();renderTournoi()">🎲 ${tour.deckUids.length ? 'Relancer le tirage' : 'Tirer les decks'}</button> <small class="help">${tour.deckUids.length} deck(s) ${tour.deckUids.length % 2 ? '— il en faut un nombre pair au total' : ''}</small></div><div class="tdecks">${tour.deckUids.map(u => tourDeckCard(u)).join('')}</div>`
+          : c.pickMode === 'manual'
           ? `<p class="help" style="margin-top:.8rem">${tour.deckUids.length} deck(s) choisi(s) ${tour.deckUids.length % 2 ? '— il en faut un nombre pair' : ''}</p><div class="tdecks">${tEligible().map(d => tourDeckCard(d.uid, tour.deckUids.includes(d.uid) ? 'sel' : '', `tourToggleDeck('${d.uid}')`)).join('')}</div>`
           : `<div style="margin:.8rem 0"><button onclick="tourPickDecks();renderTournoi()">🎲 ${tour.deckUids.length ? 'Relancer le tirage des decks' : 'Tirer les decks'}</button></div><div class="tdecks">${tour.deckUids.map(u => tourDeckCard(u)).join('')}</div>`}
       </div>
       <div class="panel"><h2>2. Format des matchs</h2>
-        <div class="tgrid"><label>Type de match<br><select onchange="tourSet('bo', this.value)"><option value="1" ${c.bo === 1 ? 'selected' : ''}>BO1 (une manche)</option><option value="3" ${c.bo === 3 ? 'selected' : ''}>BO3 (deux manches gagnantes)</option></select></label>
-        ${c.bo === 3 ? `<label>BO3 …<br><select onchange="tourSet('boFrom', this.value)">${bofrom.map(([k, l]) => `<option value="${k}" ${c.boFrom === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>` : ''}</div>
+        <div class="tgrid">${lg ? `<label>Matchs de poule<br><select onchange="tourSet('lbo', this.value)"><option value="1" ${c.lbo !== 3 ? 'selected' : ''}>BO1 (une manche)</option><option value="3" ${c.lbo === 3 ? 'selected' : ''}>BO3</option></select></label>` : ''}<label>${lg ? 'Phase finale' : 'Type de match'}<br><select onchange="tourSet('bo', this.value)"><option value="1" ${c.bo === 1 ? 'selected' : ''}>BO1 (une manche)</option><option value="3" ${c.bo === 3 ? 'selected' : ''}>BO3 (deux manches gagnantes)</option></select></label>
+        ${c.bo === 3 && (!lg || c.qual > 0) ? `<label>BO3 …<br><select onchange="tourSet('boFrom', this.value)">${bofrom.map(([k, l]) => `<option value="${k}" ${c.boFrom === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>` : ''}</div>
       </div>
       <div class="panel"><h2>3. Répartition des decks entre les joueurs</h2>
         <select onchange="tourSet('assign', this.value)"><option value="free" ${c.assign === 'free' ? 'selected' : ''}>Choix libre</option><option value="random" ${c.assign === 'random' ? 'selected' : ''}>Aléatoire</option><option value="draft" ${c.assign === 'draft' ? 'selected' : ''}>Draft par lots (serpent)</option></select>
@@ -3339,26 +3850,27 @@
       html += `</div><div style="display:flex;gap:.6rem;flex-wrap:wrap"><button onclick="tourBack(1)">← Modifier la configuration</button><button class="primary" onclick="tourValidateStep2()" ${tourAssignOk() ? '' : 'disabled'}>🎲 Tirage au sort →</button></div>`;
     }
 
-    if (tour.step === 3 && tour.rounds) {
-      const R = tour.rounds.length, final = tour.rounds[R - 1][0];
+    if (tour.step === 3 && (tour.rounds || tour.league)) {
+      const R = tour.rounds ? tour.rounds.length : 0, champ = tourChampion();
       const row = (m, u) => {
         const show = u ? `<div class="tn"><b>${escapeEditorValue(tDeck(u) ? tDeck(u).name : '?')}</b><small>${escapeEditorValue(tLeaderName(u))} · ${escapeEditorValue(tName(tour.owner[u]))}</small></div>` : `<div class="tn tbd"><b>À déterminer</b></div>`;
         const cells = m.bo === 3 || m.games.length || true
           ? Array.from({ length: m.bo === 3 ? 3 : 1 }, (_, g) => { const gm = m.games[g]; return `<span class="tcell ${gm ? (gm.winner === u ? 'win' : 'lose') : ''}">${gm && u ? gm.dmg[u] : ''}</span>`; }).join('') : '';
         return `<div class="trow ${m.winner && m.winner === u ? 'won' : ''} ${m.winner && m.winner !== u && u ? 'lost' : ''} ${u ? 'seat' + tour.owner[u] : ''}">${show}<span class="tcells">${m.bye ? '' : cells}</span></div>`;
       };
-      const cols = tour.rounds.map((round, r) => `<div class="tcolumn"><h3>${tRoundName(R - r)}<small>${round[0].bo === 3 ? 'BO3' : 'BO1'}</small></h3>${round.map(m => {
+      const cols = !tour.rounds ? '' : tour.rounds.map((round, r) => `<div class="tcolumn"><h3>${tRoundName(R - r)}<small>${round[0].bo === 3 ? 'BO3' : 'BO1'}</small></h3>${round.map(m => {
         const ready = m.a && m.b && !m.winner && !m.bye;
-        return `<div class="mw"><div class="match ${m.winner ? 'done' : ''}">${m.bye ? `<div class="tbye">Qualifié d'office</div>${row(m, m.a)}` : row(m, m.a) + row(m, m.b)}
+        return `<div class="mw" style="--k:${2 ** r}"><div class="match ${m.winner ? 'done' : ''}">${m.bye ? `<div class="tbye">Qualifié d'office</div>${row(m, m.a)}` : row(m, m.a) + row(m, m.b)}
           ${ready ? `<button class="primary tplay" onclick="tourPlay('${m.id}')">▶ ${m.games.length ? 'Manche suivante' : 'Jouer'}</button>` : ''}
           ${m.games.length && !m.bye ? `<div class="tscore">${tourWins(m, m.a)} – ${tourWins(m, m.b)}</div>` : ''}</div></div>`;
       }).join('')}</div>`).join('');
-      html += `${final.winner ? `<div class="tchamp">🏆 Champion : <b>${escapeEditorValue(tDeck(final.winner) ? tDeck(final.winner).name : '')}</b> <span>${escapeEditorValue(tLeaderName(final.winner))} · ${escapeEditorValue(tName(tour.owner[final.winner]))}</span></div>` : ''}
+      html += `${champ ? `<div class="tchamp">🏆 Champion : <b>${escapeEditorValue(tDeck(champ) ? tDeck(champ).name : '')}</b> <span>${escapeEditorValue(tLeaderName(champ))} · ${escapeEditorValue(tName(tour.owner[champ]))}</span></div>` : ''}
         <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem"><button onclick="tourBack(2)">← Répartition</button><button onclick="tourRedraw()">🎲 Relancer le tirage</button></div>
-        <div class="tbracket">${cols}</div>`;
+        ${tour.league ? renderLeagueHtml() : ''}${tour.rounds ? `<h3 style="margin:1rem 0 .5rem">${tour.league ? '🏁 Phase finale' : ''}</h3><div class="tbracket">${cols}</div>` : ''}`;
     }
     const fresh = tourArchive();
     root.innerHTML = html + renderTourHist();
+    fitBracket(root);
     if (fresh) showToast('🏆 Tournoi terminé : enregistré dans l\'historique.');
   }
 
@@ -3374,6 +3886,7 @@
     document.getElementById('rarity').value = rarity; updateRarityLabel();
     document.getElementById('btnResumeGame').style.display = game ? '' : 'none';
     renderMatches();
+    renderMatrix();
   }
 
   function onGameDeck(n) {
@@ -3408,6 +3921,7 @@
   }
 
   function startGame() {
+    keepAwake();
     if (game && !confirm('Une partie est déjà en cours. La remplacer ?')) return;
     const players = [1, 2].map(n => {
       const deck = decks.find(d => d.uid === document.getElementById('gameDeck' + n).value);
@@ -3423,16 +3937,71 @@
         kill: document.getElementById('gameKill' + n).value   // animation choisie pour détruire la base adverse ('' = aléatoire)
       };
     });
-    const begin = chooser => { game = { players, start: Date.now(), initiative: chooser }; saveGame(); openBoard(); };
+    const begin = chooser => { game = { players, start: Date.now(), initiative: chooser }; undoStack = []; saveGame(); openBoard(); };
     showToss(players.map(p => p.deck), begin);
   }
 
+  // écran maintenu allumé : API Wake Lock si elle existe, sinon (iPad anciens) une mini-vidéo muette en boucle
+  let nosleepVideo = null;
   async function keepAwake() {
-    try { if (navigator.wakeLock && game) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) { console.warn(e); }
+    if (wakeLock && !wakeLock.released) return;
+    try { if (navigator.wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); return; } } catch (e) { console.warn(e); }
+    try {
+      if (!nosleepVideo) {
+        nosleepVideo = document.createElement('video');
+        nosleepVideo.setAttribute('playsinline', ''); nosleepVideo.setAttribute('webkit-playsinline', '');
+        nosleepVideo.muted = true; nosleepVideo.loop = true; nosleepVideo.setAttribute('aria-hidden', 'true');
+        nosleepVideo.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:.02;pointer-events:none;z-index:-1';
+        nosleepVideo.src = 'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAANybW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAApx0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAEAAAABAAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAAAAABAAAAAAIUbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAAAoAAAAUABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABv21pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAX9zdGJsAAAAt3N0c2QAAAAAAAAAAQAAAKdhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAEAAQABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALWF2Y0MBQsAK/+EAFmdCwAraEJsBEAAAAwAQAAADAUDxImoBAARozjyAAAAAEHBhc3AAAAABAAAAAQAAABRidHJ0AAAAAAAADRwAAA0cAAAAGHN0dHMAAAAAAAAAAQAAABQAAAQAAAAAFHN0c3MAAAAAAAAAAQAAAAEAAAAcc3RzYwAAAAAAAAABAAAAAQAAABQAAAABAAAAZHN0c3oAAAAAAAAAAAAAABQAAAKcAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAABRzdGNvAAAAAAAAAAEAAAOiAAAAYnVkdGEAAABabWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAAAAAAAAAAAAAtaWxzdAAAACWpdG9vAAAAHWRhdGEAAAABAAAAAExhdmY2MC4xNi4xMDAAAAAIZnJlZQAAA09tZGF0AAACewYF//933EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE2NCByMzEwOCAzMWUxOWY5IC0gSC4yNjQvTVBFRy00IEFWQyBjb2RlYyAtIENvcHlsZWZ0IDIwMDMtMjAyMyAtIGh0dHA6Ly93d3cudmlkZW9sYW4ub3JnL3gyNjQuaHRtbCAtIG9wdGlvbnM6IGNhYmFjPTAgcmVmPTEgZGVibG9jaz0xOjA6MCBhbmFseXNlPTB4MToweDEgbWU9aGV4IHN1Ym1lPTIgcHN5PTEgcHN5X3JkPTEuMDA6MC4wMCBtaXhlZF9yZWY9MCBtZV9yYW5nZT0xNiBjaHJvbWFfbWU9MSB0cmVsbGlzPTAgOHg4ZGN0PTAgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9MCB0aHJlYWRzPTIgbG9va2FoZWFkX3RocmVhZHM9MSBzbGljZWRfdGhyZWFkcz0wIG5yPTAgZGVjaW1hdGU9MSBpbnRlcmxhY2VkPTAgYmx1cmF5X2NvbXBhdD0wIHN0aXRjaGFibGU9MSBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MCB3ZWlnaHRwPTAga2V5aW50PTI1MCBrZXlpbnRfbWluPTEwIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9MTAgcmM9Y3JmIG1idHJlZT0xIGNyZj00MC4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4wMACAAAAAGWWIhH///w9FAAEDHyak5OtV11111111114AAAAFQZoh8IwAAAAFQZpB8IwAAAAFQZph8IwAAAAFQZqB8IwAAAAFQZqh8IwAAAAFQZrB8IwAAAAFQZrh8IwAAAAFQZsB8IwAAAAFQZsh8IwAAAAFQZtB8IwAAAAFQZth8IwAAAAFQZuB8IwAAAAFQZuh8IwAAAAFQZvB8IwAAAAFQZvh8IwAAAAFQZoB8IwAAAAFQZoh8IwAAAAFQZpDwjAAAAAFQZphcIw=';
+        document.body.appendChild(nosleepVideo);
+      }
+      await nosleepVideo.play();
+    } catch (e) { console.warn(e); }
+  }
+  function releaseAwake() {
+    if (wakeLock) wakeLock.release().catch(() => {}); wakeLock = null;
+    if (nosleepVideo) nosleepVideo.pause();
   }
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && document.getElementById('board').classList.contains('open')) keepAwake();
   });
+
+  // ==================== SÉCURITÉ : sauvegarde, stockage protégé, reprise ====================
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { console.warn(e); }   // demande au navigateur de ne pas purger les données
+  const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { console.warn(e); } };
+  const BACKUP_DAYS = 14;
+  function dayWord(ms) { const d = Math.floor((Date.now() - ms) / 864e5); return d <= 0 ? "aujourd'hui" : d === 1 ? 'hier' : `il y a ${d} jours`; }
+  function updateSysBars() {
+    const box = document.getElementById('sysBars'); if (!box) return;
+    const boardOpen = document.getElementById('board') && document.getElementById('board').classList.contains('open');
+    const parts = [];
+    if (game && !boardOpen) {
+      const p = game.players, left = i => p[i].hp - p[i].damage;
+      parts.push(`<div class="sysbar resume"><span>⚔️ <b>Partie en cours</b>${game.tour ? ' (tournoi)' : ''} : ${escapeEditorValue(p[0].deck)} (${left(0)} PV) contre ${escapeEditorValue(p[1].deck)} (${left(1)} PV)</span><span><button class="primary" onclick="resumeGame()">▶️ Reprendre</button><button onclick="abandonGame()">Abandonner</button></span></div>`);
+    }
+    const last = parseInt(lsGet('swu_lastbackup'), 10) || 0, snooze = parseInt(lsGet('swu_backupsnooze'), 10) || 0;
+    const hasData = decks.length || matches.length || tourHist.length;
+    if (!game && hasData && Date.now() > snooze && (!last || Date.now() - last > BACKUP_DAYS * 864e5)) {
+      parts.push(`<div class="sysbar"><span>🧳 <b>Pense à sauvegarder</b> : ${last ? 'dernière sauvegarde ' + dayWord(last) : 'aucune sauvegarde encore faite'}. Tes decks et tournois ne sont stockés que sur cet appareil.</span><span><button class="primary" onclick="backupAll()">Sauvegarder</button><button onclick="snoozeBackup()">Plus tard</button></span></div>`);
+    }
+    const html = parts.join('');
+    if (box.dataset.sig !== html) { box.dataset.sig = html; box.innerHTML = html; }
+  }
+  function snoozeBackup() { lsSet('swu_backupsnooze', String(Date.now() + 3 * 864e5)); updateSysBars(); }
+  // reprise d'une manche interrompue (rechargement, veille, fermeture de Safari…)
+  function resumeGame() {
+    if (!game) return;
+    openBoard();
+    const i = game.players.findIndex(p => p.damage >= p.hp);
+    if (i >= 0 && !pendingDefeat) {                         // le coup fatal avait été porté mais pas confirmé
+      const before = game.pre && game.pre.i === i ? game.pre.before : Math.max(0, game.players[i].hp - 1);
+      lethalWait = false; askDefeat(i, before);
+    }
+  }
+  setInterval(updateSysBars, 1000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { try { if (game) saveGame(); } catch (e) { console.warn(e); } } else updateSysBars(); });
+  window.addEventListener('pagehide', () => { try { if (game) saveGame(); } catch (e) { console.warn(e); } });
 
   function openBoard() {
     if (!game) return;
@@ -3441,6 +4010,7 @@
     buildDmgFx();
     applyDmgStyle();
     renderBoard();
+    updateUndoBtn();
     keepAwake();
   }
 
@@ -3449,8 +4019,7 @@
     resetEffects();
     document.getElementById('board').classList.remove('open');
     document.getElementById('gameConfirm').classList.remove('open');
-    if (wakeLock) wakeLock.release().catch(() => {});
-    wakeLock = null;
+    releaseAwake();
     document.getElementById('tourAfter').classList.remove('open');
     renderGameTab();
     renderTournoiIfActive();
@@ -3696,15 +4265,40 @@
     });
   }
 
+  // annulation du dernier coup (pile des derniers coups portés)
+  let undoStack = [];
+  function updateUndoBtn() { const b = document.getElementById('btnUndo'); if (b) b.disabled = !game || (!undoStack.length && !pendingDefeat); }
+  function undoHit() {
+    if (!game) return;
+    if (document.getElementById('gameConfirm').classList.contains('open') && pendingDefeat) {   // la fenêtre de victoire est ouverte : annuler = revenir avant le coup fatal
+      const conceded = pendingDefeat.conceded;
+      cancelDefeat(); if (!conceded) undoStack.pop();
+      updateUndoBtn(); showToast('↶ Retour avant le dernier coup.'); return;
+    }
+    const a = undoStack.pop();
+    if (!a) { showToast('Rien à annuler.'); updateUndoBtn(); return; }
+    lethalWait = false;                                      // un coup fatal en cours d'animation est annulé aussi
+    clearTimeout(hitTimers[a.i]); pendingHits[a.i] = 0; held[a.i] = 0; badge[a.i] = 0;
+    const side = document.getElementById('side' + a.i);
+    side.querySelectorAll('.fx').forEach(e => e.remove());
+    side.classList.remove('shake'); side.querySelector('.side-damage').classList.remove('zap', 'xray', 'sd-pop');
+    game.players[a.i].damage = a.before; saveGame(); renderBoard(); updateUndoBtn();
+    const d = a.after - a.before;
+    showToast(`↶ Annulé : ${d > 0 ? '+' + d : d} sur « ${game.players[a.i].deck} »`);
+  }
+
   let lethalWait = false;   // un coup fatal est en cours d'animation : on attend la fin avant de demander confirmation
   function hit(i, delta) {
     if (lethalWait) return;
     const p = game.players[i];
     const before = p.damage;
     p.damage = Math.max(0, Math.min(p.hp, p.damage + delta));
+    if (p.damage >= p.hp && before < p.hp) game.pre = { i, before };
     saveGame();
+    if (p.damage !== before) { undoStack.push({ i, before, after: p.damage }); if (undoStack.length > 80) undoStack.shift(); }
     registerHit(i, p.damage - before);
     renderBoard();
+    updateUndoBtn();
     if (p.damage >= p.hp && before < p.hp) {
       // coup fatal : l'animation de dégâts se joue normalement (délai, attaque spéciale, compteur),
       // puis la confirmation de victoire apparaît une fois qu'elle est terminée
@@ -3847,7 +4441,7 @@
         const A = t.decks[m.a], B = t.decks[m.b];
         rows.push({
           'Date': new Date(t.date).toLocaleDateString('fr-FR'), 'Tournoi': t.n + ' decks ' + (t.bo === 3 ? 'BO3' : 'BO1'), 'Tour': m.round,
-          'Deck A': A.deck, 'Leader A': A.leader, 'Joueur A': t.names[A.seat], 'Deck B': B.deck, 'Leader B': B.leader, 'Joueur B': t.names[B.seat],
+          'Deck A': A.deck, 'Leader A': A.leader, 'Joueur A': t.names[A.seat] || '', 'Deck B': B.deck, 'Leader B': B.leader, 'Joueur B': t.names[B.seat] || '',
           'Manches (A-B)': m.games.filter(g => g.winner === m.a).length + '-' + m.games.filter(g => g.winner === m.b).length,
           'Dégâts par manche A': m.games.map(g => g.dmg[m.a]).join(' / '), 'Dégâts par manche B': m.games.map(g => g.dmg[m.b]).join(' / '),
           'Vainqueur': m.winner ? t.decks[m.winner].deck : '', 'Champion du tournoi': t.decks[t.champion].deck
@@ -3860,13 +4454,16 @@
 
   // ----- Sauvegarde complète (pour passer d'un appareil à l'autre) -----
   function backupAll() {
-    const data = { app: 'swu-manager', date: Date.now(), collection, decks, matches, tournoi: tour, tournois: tourHist };
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
-    link.download = `SWU_Sauvegarde_${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+    const prefs = {}; ['swu_rarity', 'swu_sound', 'swu_dmgstyle', 'swu_killpref', 'swu_lastkill'].forEach(k => { const v = lsGet(k); if (v !== null) prefs[k] = v; });
+    const data = { app: 'swu-manager', date: Date.now(), collection, decks, matches, tournoi: tour, tournois: tourHist, prefs };
+    const name = `SWU_Sauvegarde_${new Date().toISOString().slice(0, 10)}.json`, blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+    const done = () => { lsSet('swu_lastbackup', String(Date.now())); updateSysBars(); showToast('🧳 Sauvegarde créée : garde le fichier hors de la tablette (Fichiers, iCloud, mail…).'); };
+    const download = () => { const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = name; document.body.appendChild(link); link.click(); link.remove(); done(); };
+    // sur tablette/téléphone : feuille de partage (Enregistrer dans Fichiers, AirDrop, mail…)
+    const file = new File([blob], name, { type: 'application/json' });
+    if (navigator.maxTouchPoints > 1 && !window.showSaveFilePicker && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: name }).then(done).catch(e => { if (!e || e.name !== 'AbortError') download(); });
+    } else download();
   }
 
   async function restoreAll(input) {
@@ -3882,6 +4479,8 @@
       const known = new Set(matches.map(m => m.id));
       matches = matches.concat((data.matches || []).filter(m => !known.has(m.id))).sort((a, b) => a.date - b.date);
       if (data.tournoi && data.tournoi.cfg) { tour = data.tournoi; saveTour(); }
+      if (data.prefs) Object.entries(data.prefs).forEach(([k, v]) => lsSet(k, v));
+      lsSet('swu_lastbackup', String(Date.now()));
       if (Array.isArray(data.tournois)) { const ids = new Set(tourHist.map(t => t.id)); tourHist = tourHist.concat(data.tournois.filter(t => !ids.has(t.id))); saveHist(); }
       saveState();
       saveMatches();
