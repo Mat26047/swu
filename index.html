@@ -1097,7 +1097,7 @@
   <div class="brand">
     <img id="brandLogo" src="images/logo.png" alt="" onerror="this.remove()">
     <h1>SWU Manager</h1>
-    <span class="badge">Collection & Decks · v77</span>
+    <span class="badge">Collection & Decks · v78</span>
     <button id="menuToggle" class="menu-toggle" onclick="document.querySelector('header').classList.toggle('open')" aria-label="Menu des données">⚙️ Données</button>
   </div>
   <div class="header-actions" id="headerActions">
@@ -3603,7 +3603,9 @@
   }
   function tourDeleteHist(id) {
     if (!confirm('Supprimer ce tournoi de l\'historique ?')) return;
-    tourHist = tourHist.filter(t => t.id !== id); saveHist(); renderTournoi(); renderMatrix();
+    tourHist = tourHist.filter(t => t.id !== id); saveHist();
+    matches = matches.filter(m => m.tour !== id); saveMatches();     // ses manches disparaissent aussi de l'historique des parties
+    renderTournoi(); renderMatches(); renderMatrix();
   }
 
   function tourStats() {
@@ -4124,7 +4126,10 @@
   }
   function tourReset() {
     if (!confirm('Supprimer ce tournoi et recommencer ?')) return;
-    tour = defaultTour(); saveTour(); renderTournoi();
+    const oldId = tour.id;
+    tour = defaultTour(); saveTour();
+    if (oldId && !tourHist.some(t => t.id === oldId)) { matches = matches.filter(m => m.tour !== oldId); saveMatches(); }   // manches d'un tournoi jamais archivé
+    renderTournoi(); renderMatches(); renderMatrix();
   }
   function tourRedraw() {
     if (tourStarted() && !confirm('Relancer le tirage efface les résultats déjà saisis. Continuer ?')) return;
@@ -4823,9 +4828,27 @@
 
   function deleteMatch(id) {
     if (!confirm('Supprimer ce match ?')) return;
-    matches = matches.filter(m => m.id !== id);
+    const m = matches.find(x => x.id === id);
+    if (m && m.tour) {                                  // manche d'un tournoi : on la retire aussi de l'historique des tournois, d'où viennent les stats
+      const t = tourHist.find(x => x.id === m.tour), win = m.players[m.winner] && m.players[m.winner].deck;
+      if (t) {
+        for (let k = t.matches.length - 1; k >= 0; k--) {
+          const mm = t.matches[k], A = t.decks[mm.a], B = t.decks[mm.b];
+          if (!A || !B || ![A.deck, B.deck].includes(m.players[0].deck) || ![A.deck, B.deck].includes(m.players[1].deck)) continue;
+          const gi = mm.games.map(g => t.decks[g.winner] && t.decks[g.winner].deck).lastIndexOf(win);
+          if (gi < 0) continue;
+          mm.games.splice(gi, 1);
+          if (!mm.games.length) t.matches.splice(k, 1);
+          saveHist();
+          break;
+        }
+      }
+    }
+    matches = matches.filter(x => x.id !== id);
     saveMatches();
     renderMatches();
+    renderMatrix();                                     // Elo, trophées, stats des joueurs et matrice sont recalculés
+    renderTournoi();
   }
 
   function exportMatches() {
