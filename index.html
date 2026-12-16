@@ -518,8 +518,6 @@
     #cardViewer { display:none; position:fixed; inset:0; z-index:10000; background:rgba(0,0,0,.85); flex-direction:column; align-items:center; justify-content:center; gap:.8rem; padding:1rem; }
     #cardViewer.open { display:flex; }
     #cardImage { max-width:min(92vw,560px); max-height:62vh; border-radius:14px; }
-    #cardText { max-width:min(92vw,560px); max-height:24vh; overflow:auto; font-size:.85rem; line-height:1.35; color:#e6eefc; background:rgba(255,255,255,.07); border-radius:10px; padding:.5rem .7rem; text-align:left; display:none; -webkit-overflow-scrolling:touch; }
-    #cardText small { display:block; color:var(--gold); margin-top:.35rem; } #cardText small:first-child { margin-top:0; }
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
@@ -1158,7 +1156,7 @@
   <div class="brand">
     <img id="brandLogo" src="images/logo.png" alt="" onerror="this.remove()">
     <h1>SWU Manager</h1>
-    <span class="badge">Collection & Decks · v85</span>
+    <span class="badge">Collection & Decks · v87</span>
     <button id="menuToggle" class="menu-toggle" onclick="document.querySelector('header').classList.toggle('open')" aria-label="Menu des données">⚙️ Données</button>
   </div>
   <div class="header-actions" id="headerActions">
@@ -1426,7 +1424,6 @@
   <strong id="cardTitle"></strong>
   <img id="cardImage" alt="">
   <p id="cardError" style="display:none">Image introuvable. Une connexion internet est nécessaire.</p>
-  <div id="cardText"></div>
   <div style="display:flex;gap:.6rem">
     <button id="cardFlip" onclick="flipCard()">🔄 Retourner</button>
     <button onclick="closeCard()">✕ Fermer</button>
@@ -2624,7 +2621,7 @@
   const TYPE_FR = { Unit: 'Unités', Event: 'Événements', Upgrade: 'Améliorations' };
   let bld = { uid: null, name: '', cards: [], dirty: false };
   try { const d = JSON.parse(localStorage.getItem(BLD_KEY)); if (d && Array.isArray(d.cards)) bld = { uid: d.uid || null, name: d.name || '', cards: d.cards, dirty: !!d.dirty }; } catch (e) { console.warn(e); }
-  const bUI = { q: '', types: [], aspects: [], costs: [], sets: [], compat: true, txt: false, stock: 'all', sort: 'cost', view: 'grid', page: 48, panel: 'pool', pick: null, group: 'type', side: false, built: false };
+  const bUI = { q: '', types: [], aspects: [], costs: [], sets: [], compat: true, txt: 'off', stock: 'all', sort: 'cost', view: 'grid', page: 48, panel: 'pool', pick: null, group: 'type', side: false, built: false };
   const bSave = () => { try { localStorage.setItem(BLD_KEY, JSON.stringify(bld)); } catch (e) { console.warn(e); } };
   const bNorm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   function bType(c) {
@@ -2654,7 +2651,8 @@
       g.owned = g.versions.reduce((s, v) => s + getCardTotal(v), 0);
       g.rep = [...g.versions].sort((a, b) => getCardTotal(b) - getCardTotal(a) || rank(b.set) - rank(a.set))[0];
       g.search = bNorm([g.rep.name, g.rep.traits, g.rep.keywords].join(' '));
-      const tx = cardTextOf(g.rep.set, g.rep.id); g.stext = tx ? bNorm([tx.t, tx.e, tx.b, tx.s].filter(Boolean).join(' ')) : '';
+      const tx = cardTextOf(g.rep.set, g.rep.id); g.sfull = tx ? bNorm([tx.t, tx.e, tx.b].filter(Boolean).join(' ')) : '';
+      g.sclean = tx ? bNorm([tx.t, tx.e, tx.b].filter(Boolean).join(' ').replace(/\([^)]*\)/g, ' ')) : '';
     });
     const byId = new Map(); list.forEach(g => g.versions.forEach(v => byId.set(v.set + '|' + v.id, g)));
     bGC = { idx: reprintIndex, list, map, byId, used: null };
@@ -2830,7 +2828,8 @@
     document.getElementById('bldFilters').innerHTML = `
       ${pick ? `<div class="bld-pick">Choisis ${pick === 'Leader' ? 'un leader' : 'une base'} <button onclick="bUI.pick=null;bUI.page=48;renderBuilderFilters();renderBuilderPool()">✕ Annuler</button></div>` : ''}
       <input id="bldQ" class="bld-q" type="text" inputmode="search" enterkeyhint="search" placeholder="🔎 Nom, trait ou mot-clé (ex. Luke, Rebel, Sentinel)" value="${escapeEditorValue(U.q)}" oninput="bUI.q=this.value;bUI.page=48;renderBuilderPool()" aria-label="Rechercher une carte">
-      <label class="bld-txt"><input type="checkbox" ${U.txt ? 'checked' : ''} onchange="bUI.txt=this.checked;bUI.page=48;if(this.checked)loadCardTexts().then(t=>{if(!t)showToast('Texte indisponible : ajoute cartes_texte.json sur GitHub.');bUI.page=48;renderBuilderPool()});else renderBuilderPool()"> Chercher aussi dans le texte des cartes</label>
+      <label class="bld-txt">Recherche dans le texte <select onchange="bUI.txt=this.value;bUI.page=48;if(this.value!=='off')loadCardTexts().then(t=>{if(!t)showToast('Texte indisponible : ajoute cartes_texte.json sur GitHub.');bUI.page=48;renderBuilderPool()});else renderBuilderPool()"><option value="off" ${U.txt === 'off' ? 'selected' : ''}>Non (nom, traits, mots-clés)</option><option value="clean" ${U.txt === 'clean' ? 'selected' : ''}>Oui, sans les rappels entre parenthèses</option><option value="full" ${U.txt === 'full' ? 'selected' : ''}>Oui, texte complet</option></select></label>
+      ${U.txt !== 'off' ? '<p class="help">Plusieurs mots = la phrase exacte (« deal 3 damage »). Mets une partie entre guillemets pour la combiner avec d\'autres mots.</p>' : ''}
       ${types}${asp}${costs}
       ${pick ? '' : `<div class="chips bld-compat">${bChip(U.compat, '🎯 Mes aspects', 'bUI.compat=true;bUI.page=48;renderBuilderFilters();renderBuilderPool()', 'Seulement les cartes qui correspondent aux aspects du leader et de la base')}${bChip(!U.compat, '🌈 + Hors aspects', 'bUI.compat=false;bUI.page=48;renderBuilderFilters();renderBuilderPool()', 'Toutes les cartes : +2 de coût par aspect manquant')}</div>${U.compat ? '' : '<p class="help">🌈 Hors aspects autorisé : chaque aspect absent de ton leader/base ajoute <b>+2</b> au coût (affiché en orange).</p>'}`}
       <details ${U.sets.length ? 'open' : ''}><summary>Plus de filtres</summary>${sets}
@@ -2842,13 +2841,22 @@
         </div></details>
       ${pick ? '' : `<div class="bld-dest"><span>Ajouter à :</span><button class="chip ${U.side ? '' : 'on'}" onclick="bUI.side=false;renderBuilderFilters()">Deck</button><button class="chip ${U.side ? 'on' : ''}" onclick="bUI.side=true;renderBuilderFilters()">Réserve</button></div>`}`;
   }
+  // "phrase exacte" entre guillemets ; sinon, avec la recherche dans le texte, la suite de mots tapée est cherchée telle quelle
+  function bQuery(q) {
+    const phrases = []; let rest = String(q || '').replace(/["«»“”]([^"«»“”]+)["«»“”]?/g, (m, x) => { const n = bNorm(x).trim().replace(/\s+/g, ' '); if (n) phrases.push(n); return ' '; });
+    return { phrases, words: bNorm(rest).split(/\s+/).filter(Boolean) };
+  }
   function bFiltered() {
-    const U = bUI, ic = bIc = bIcons(), used = bUsedOthers(), tokens = bNorm(U.q).split(/\s+/).filter(Boolean);
+    const U = bUI, ic = bIc = bIcons(), used = bUsedOthers(), qs = bQuery(U.q);
     const want = U.pick ? [U.pick] : (U.types.length ? U.types : ['Unit', 'Event', 'Upgrade']);
     let list = bGroups().list.filter(g => {
       if (!want.includes(g.type)) return false;
       const c = g.rep;
-      if (tokens.length && !tokens.every(t => g.search.includes(t) || (U.txt && g.stext.includes(t)))) return false;
+      if (qs.words.length || qs.phrases.length) {
+        const tx = U.txt === 'full' ? g.sfull : U.txt === 'clean' ? g.sclean : '';
+        if (!qs.phrases.every(ph => g.search.includes(ph) || (tx && tx.includes(ph)))) return false;
+        if (qs.words.length && !(qs.words.every(t => g.search.includes(t)) || (tx && qs.words.length > 1 && tx.includes(qs.words.join(' '))) || (tx && qs.words.length === 1 && tx.includes(qs.words[0])))) return false;
+      }
       if (U.aspects.length && !U.aspects.some(a => (c.aspects || []).includes(a))) return false;
       if (U.costs.length && !U.costs.includes(Math.min(7, bEff(c, ic)))) return false;
       if (U.sets.length && !g.versions.some(v => U.sets.includes(v.set))) return false;
@@ -3395,7 +3403,7 @@
     document.getElementById('cardTitle').textContent = `${card.name || ''} (${set}-${id})`;
     // Seuls les leaders ont un verso
     document.getElementById('cardFlip').style.display = /Leader/.test(card.type || '') ? '' : 'none';
-    loadCardImage(); showCardText();
+    loadCardImage();
     document.getElementById('cardViewer').classList.add('open');
   }
   // ----- texte des cartes (fichier cartes_texte.json à côté de index.html, chargé à la demande) -----
@@ -3406,20 +3414,6 @@
     return cardTextsP;
   }
   const cardTextOf = (set, id) => cardTexts && cardTexts[set + '_' + id] || null;
-  function showCardText() {
-    const box = document.getElementById('cardText'); if (!viewed) return;
-    const v = viewed, draw = () => {
-      if (viewed !== v) return;
-      const t = cardTextOf(v.set, v.id);
-      if (!t) { box.style.display = 'none'; return; }
-      const f = x => escapeEditorValue(x).replace(/\n/g, '<br>');
-      const parts = v.back && t.b ? [['Verso (leader déployé)', t.b]] : [[t.s ? 'Recto · ' + t.s : '', t.t], ['Action épique', t.e]];
-      box.innerHTML = parts.filter(x => x[1]).map(([h, x]) => `${h ? `<small>${f(h)}</small>` : ''}${f(x)}`).join('');
-      box.style.display = box.innerHTML ? 'block' : 'none';
-    };
-    if (cardTexts) draw(); else { box.style.display = 'none'; loadCardTexts().then(draw); }
-  }
-
   function loadCardImage() {
     const img = document.getElementById('cardImage');
     const error = document.getElementById('cardError');
@@ -3430,7 +3424,7 @@
     img.src = `https://cdn.swu-db.com/images/cards/${encodeURIComponent(viewed.set)}/${encodeURIComponent(viewed.id)}${viewed.back ? '-b' : ''}.png`;
   }
 
-  function flipCard() { viewed.back = !viewed.back; loadCardImage(); showCardText(); }
+  function flipCard() { viewed.back = !viewed.back; loadCardImage(); }
   function closeCard() { document.getElementById('cardViewer').classList.remove('open'); }
   function showRowCard(button) {
     const row = button.closest('.editor-row');
