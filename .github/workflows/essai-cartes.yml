@@ -1,0 +1,49 @@
+name: Essai cartes FR
+on:
+  workflow_dispatch:
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Interroger la base officielle
+        run: |
+          cat > essai.py <<'PY'
+          import json, urllib.request, urllib.parse
+          BASE = 'https://admin.starwarsunlimited.com/api/card-list'
+          DROP = {'formats', 'provider_metadata', 'localizations'}
+
+          def clean(x, depth=0):
+              if isinstance(x, dict):
+                  return {k: clean(v, depth + 1) for k, v in x.items() if k not in DROP and depth < 9}
+              if isinstance(x, list):
+                  return [clean(v, depth + 1) for v in x[:12]]
+              return x
+
+          def get(label, params):
+              url = BASE + '?' + urllib.parse.urlencode(params)
+              req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'})
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      d = json.load(r)
+                  cards = d.get('data') or []
+                  print(label, ': OK,', len(cards), 'cartes, pagination =', d.get('meta', {}).get('pagination'))
+                  return {'url': url, 'meta': d.get('meta'), 'cartes': clean(cards[:3])}
+              except Exception as e:
+                  print(label, ': ERREUR', e)
+                  return {'url': url, 'erreur': str(e)}
+
+          page = {'pagination[page]': 1, 'pagination[pageSize]': 10}
+          out = {'general_fr': get('Général FR', {'locale': 'fr', **page})}
+          for code in ('SOR', 'HMW'):
+              for loc in ('fr', 'en'):
+                  out[code + '_' + loc] = get(code + ' ' + loc, {
+                      'locale': loc, 'filters[expansion][code][$eq]': code,
+                      'sort[0]': 'cardNumber:asc', **page})
+          with open('resultat_essai.json', 'w', encoding='utf-8') as f:
+              json.dump(out, f, ensure_ascii=False, indent=1)
+          PY
+          python3 essai.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resultat-essai
+          path: resultat_essai.json
