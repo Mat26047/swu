@@ -1189,7 +1189,7 @@
   <div class="brand">
     <img id="brandLogo" src="images/logo.png" alt="" onerror="this.remove()">
     <h1>SWU Manager</h1>
-    <span class="badge">Collection & Decks · v107</span>
+    <span class="badge">Collection & Decks · v109</span>
     <button id="menuToggle" class="menu-toggle" onclick="document.querySelector('header').classList.toggle('open')" aria-label="Menu des données">⚙️ Données</button>
   </div>
   <div class="header-actions" id="headerActions">
@@ -1335,6 +1335,7 @@
           <span>Mes Decks Enregistrés</span>
           <span style="font-size:0.8rem; color:var(--text-muted); font-weight:400;">Cochez « Deck monté » pour déduire les cartes du stock</span>
         </h2>
+        <input id="deckSearch" class="bld-q" type="text" inputmode="search" enterkeyhint="search" placeholder="🔎 Nom du deck, leader ou base (ex. Vader, Lando)" oninput="renderDecksAndMissing()" autocomplete="off" aria-label="Rechercher un deck">
         <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem;">
           <select id="deckSort" onchange="renderDecksAndMissing()" aria-label="Trier les decks">
             <option value="added">Tri : ordre d'ajout</option>
@@ -2344,7 +2345,9 @@
     select.innerHTML = '<option value="">Tous les sets</option>' + sets.map(x => `<option value="${escapeEditorValue(x)}">${escapeEditorValue(x)}</option>`).join('');
     select.value = sets.includes(chosen) ? chosen : '';
     const wanted = [...boxes.querySelectorAll('input:checked')].map(i => i.value);
-    const list = infos.filter(i => (!select.value || i.set === select.value) && wanted.every(a => i.colors.includes(a)));
+    const words = plain(document.getElementById('deckSearch').value).split(/\s+/).filter(Boolean);
+    const hay = d => plain([d.name, d.author, ...d.cards.filter(c => c.zone === 'Leader' || c.zone === 'Base').map(c => c.name)].join(' '));
+    const list = infos.filter(i => (!select.value || i.set === select.value) && wanted.every(a => i.colors.includes(a)) && (!words.length || words.every(w => hay(i.deck).includes(w))));
     const sort = document.getElementById('deckSort').value;
     const key = i => sort === 'name' ? i.deck.name : sort === 'set' ? String(rank(i.set)) : i.colors.map(a => DECK_COLORS.findIndex(c => c[0] === a)).join('');
     if (sort !== 'added') list.sort((a, b) => key(a).localeCompare(key(b), 'fr') || a.deck.name.localeCompare(b.deck.name, 'fr'));
