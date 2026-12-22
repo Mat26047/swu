@@ -1076,6 +1076,17 @@
     #qkVerif.on { background:#16a34a; color:#fff; border-color:#16a34a; } .qk { text-align:center; } .qk-img { height:36vh; display:flex; align-items:center; justify-content:center; } .qk-img img { max-height:100%; max-width:100%; border-radius:10px; opacity:0; transition:opacity .15s; } .qk-img img.ok { opacity:1; } .qk h3 { margin:.4rem 0 .1rem; } .qk-grid { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin:.7rem 0; } .qk-cell { background:rgba(255,255,255,.06); border-radius:12px; padding:.5rem; } .qk-cell small { display:block; opacity:.8; margin-bottom:.3rem; } .qk-row { display:flex; align-items:center; justify-content:center; gap:.7rem; } .qk-row button { width:3.4rem; height:3.4rem; font-size:1.8rem; border-radius:12px; padding:0; display:flex; align-items:center; justify-content:center; line-height:1; text-align:center; } .qk-row b { font-size:1.8rem; min-width:2rem; } .qk-nav { display:flex; gap:.6rem; } .qk-nav button { flex:1; height:3.4rem; font-size:1.05rem; } .qk-prog { height:6px; background:rgba(255,255,255,.12); border-radius:4px; overflow:hidden; margin:.4rem 0; } .qk-prog i { display:block; height:100%; background:#22c55e; }
     tr.mrow { cursor:pointer; } tr.mrow:hover td, tr.mrow:active td { background:rgba(79,209,255,.1); } .mrow-go { font-size:.72rem; color:var(--accent); white-space:nowrap; margin-left:.3rem; }
     .miss-list { margin:.8rem 0; display:flex; flex-direction:column; gap:.4rem; } .miss-deck { display:flex; align-items:center; gap:.6rem; padding:.7rem .8rem; min-height:48px; background:rgba(255,255,255,.06); border-radius:10px; cursor:pointer; } .miss-deck small { display:block; opacity:.75; } .miss-deck.off { opacity:.6; } .miss-go { font-size:1.4rem; opacity:.7; }
+    /* ---- Boîte de rangement ---- */
+    .bx-bar { margin-bottom:.8rem; } .bx-ctl { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:.2rem 0 .5rem; } .bx-ctl button { min-width:2.6rem; min-height:2.6rem; font-size:1.2rem; padding:0 .6rem; } .bx-ctl b { min-width:2.2rem; text-align:center; }
+    .bx-set { margin:0 0 1.1rem; background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:12px; padding:.6rem .7rem .8rem; } .bx-set h3 { margin:0 0 .2rem; font-size:1.05rem; } .bx-set h3 small { font-weight:400; opacity:.75; font-size:.8rem; margin-left:.4rem; }
+    .bx-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; padding:20px 0 6px; } .bx-strip { display:flex; align-items:flex-end; width:max-content; min-width:100%; padding:0 2px; background:linear-gradient(#0000 calc(100% - 3px), rgba(255,255,255,.15) 0) ; }
+    .bx-strip i { position:relative; flex:0 0 var(--sw,5px); height:96px; box-sizing:border-box; border-right:1px solid rgba(0,0,0,.5); background:linear-gradient(var(--a1,#9ca3af) 0 7px, var(--a2,var(--a1,#9ca3af)) 7px 14px, #e8e3d3 14px); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+    .bx-strip i.f { margin-left:2px; } .bx-strip i[data-t]::before { content:attr(data-t); position:absolute; top:-16px; left:-2px; font-size:10px; font-style:normal; color:var(--text-muted); white-space:nowrap; pointer-events:none; }
+    .bx-asp .p1-Vigilance { --a1:#3b82f6; } .bx-asp .p1-Command { --a1:#22c55e; } .bx-asp .p1-Aggression { --a1:#ef4444; } .bx-asp .p1-Cunning { --a1:#eab308; } .bx-asp .p1-Heroism { --a1:#f3f4f6; } .bx-asp .p1-Villainy { --a1:#1f2937; }
+    .bx-asp .p2-Vigilance { --a2:#3b82f6; } .bx-asp .p2-Command { --a2:#22c55e; } .bx-asp .p2-Aggression { --a2:#ef4444; } .bx-asp .p2-Cunning { --a2:#eab308; } .bx-asp .p2-Heroism { --a2:#f3f4f6; } .bx-asp .p2-Villainy { --a2:#1f2937; }
+    .bx-rar .r-C { --a1:#94a3b8; } .bx-rar .r-U { --a1:#34d399; } .bx-rar .r-R { --a1:#38bdf8; } .bx-rar .r-L { --a1:#fbbf24; } .bx-rar .r-S { --a1:#c084fc; }
+    .bx-strip i.hit { outline:2px solid #fbbf24; box-shadow:0 0 8px #fbbf24; transform:translateY(-8px); z-index:2; } .bx-strip i.sel { outline:2px solid #fff; z-index:3; filter:brightness(1.25); }
+    .bx-info { position:sticky; bottom:0; z-index:5; background:var(--bg-card,#0f1b2d); border:1px solid var(--border); border-radius:12px; padding:.6rem .8rem; margin-top:.6rem; display:none; gap:.8rem; align-items:center; } .bx-info.on { display:flex; } .bx-info img { height:86px; border-radius:6px; } .bx-info small { display:block; opacity:.8; }
     .arch-badge { display:inline-block; background:#2a2250; color:#d8ccff; border-radius:999px; padding:.12rem .6rem; font-size:.78rem; font-weight:700; margin-left:.2rem; } .arch-badge small { opacity:.8; font-weight:600; } .arch-why { display:block; color:var(--text-muted); font-size:.72rem; margin-top:.15rem; }
     .arch-row { margin:.5rem 0; padding:.4rem .6rem; background:rgba(255,255,255,.05); border-radius:8px; } .arch-row p { margin:.2rem 0 0; font-size:.85rem; }
     .hc-g { stroke:rgba(255,255,255,.1); } .hc-t { fill:#9fb0c9; font-size:11px; } .hc-leg { display:flex; flex-wrap:wrap; gap:.4rem 1rem; margin:.5rem 0; font-size:.85rem; } .hc-leg i { display:inline-block; width:14px; height:4px; border-radius:2px; margin-right:.35rem; vertical-align:middle; }
@@ -1189,7 +1200,7 @@
   <div class="brand">
     <img id="brandLogo" src="images/logo.png" alt="" onerror="this.remove()">
     <h1>SWU Manager</h1>
-    <span class="badge">Collection & Decks · v109</span>
+    <span class="badge">Collection & Decks · v113</span>
     <button id="menuToggle" class="menu-toggle" onclick="document.querySelector('header').classList.toggle('open')" aria-label="Menu des données">⚙️ Données</button>
   </div>
   <div class="header-actions" id="headerActions">
@@ -1366,6 +1377,18 @@
     </div>
   </section>
   <!-- ==================== VUE 4 : STATISTIQUES ==================== -->
+  <section id="view-box" class="view">
+    <div class="bx-bar">
+      <input id="boxSearch" class="bld-q" type="text" inputmode="search" enterkeyhint="search" placeholder="🔎 Retrouver une carte dans la boîte (nom ou numéro)" oninput="boxSearch()" autocomplete="off" aria-label="Retrouver une carte dans la boîte">
+      <div class="bx-ctl"><span>Zoom</span><button onclick="boxZoom(-1)" aria-label="Dézoomer">−</button><b id="boxZ"></b><button onclick="boxZoom(1)" aria-label="Zoomer">＋</button>
+        <select id="boxColor" onchange="renderBox()" aria-label="Couleur des cartes"><option value="asp">Couleur : aspects</option><option value="rar">Couleur : rareté</option></select></div>
+      <p id="boxSearchMsg" class="help" style="margin:0 0 .3rem"></p>
+      <p class="help" style="margin:0">Une rangée par set, cartes à la verticale dans l'ordre des numéros. Seuls les exemplaires qui ne sont pas dans un deck monté sont affichés. Foil et Hyperspace sont avec les versions normales. Touche une carte pour voir sa position.</p>
+    </div>
+    <div id="boxRows"></div>
+    <div id="boxInfo" class="bx-info"></div>
+  </section>
+
   <section id="view-stats" class="view">
     <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-bottom:1rem;">
       <select id="statsScope" onchange="renderDeckStats()" aria-label="Decks analysés">
@@ -1591,7 +1614,7 @@
 
   // Navigation : 3 sections, chacune avec ses sous-onglets (les anciens identifiants de vues sont conservés)
   const NAV = [
-    { g: 'collection', label: '📚 Collection', subs: [['collection', '📚 Ma collection'], ['stats', '📊 Statistiques']] },
+    { g: 'collection', label: '📚 Collection', subs: [['collection', '📚 Ma collection'], ['stats', '📊 Statistiques'], ['box', '📦 Boîte']] },
     { g: 'decks', label: '🃏 Decks', subs: [['decks', '🃏 Mes decks & manquantes'], ['builder', '🛠️ Constructeur'], ['json-import', '📋 Importer un deck']] },
     { g: 'jeu', label: '⚔️ Jeu', subs: [['game', '⚔️ Partie'], ['tournoi', '🏆 Tournoi'], ['gstats', '📊 Statistiques']] }
   ];
@@ -1701,13 +1724,16 @@
 
   function findCardInCollection(setCode, cardId, cardNameFallback = "") {
     const normId = /^\d+$/.test(String(cardId).trim()) ? String(cardId).trim().padStart(3, '0') : String(cardId).trim();
-    let found = collection.find(c => c.set === setCode && c.id === normId);
-    if (!found && cardNameFallback) {
-      const lower = cardNameFallback.toLowerCase().trim();
-      found = collection.find(c => c.name.toLowerCase().trim() === lower);
+    if (!_fcIdx || _fcIdx.arr !== collection || _fcIdx.len !== collection.length) {   // index (reconstruit si la collection change)
+      const key = new Map(), name = new Map();
+      collection.forEach(c => { const k = c.set + '|' + c.id; if (!key.has(k)) key.set(k, c); const n = String(c.name).toLowerCase().trim(); if (!name.has(n)) name.set(n, c); });
+      _fcIdx = { arr: collection, len: collection.length, key, name };
     }
+    let found = _fcIdx.key.get(setCode + '|' + normId);
+    if (!found && cardNameFallback) found = _fcIdx.name.get(cardNameFallback.toLowerCase().trim());
     return found;
   }
+  let _fcIdx = null;
 
   function updateQty(setCode, cardId, field, delta) {
     const card = collection.find(c => c.set === setCode && c.id === cardId);
@@ -2825,6 +2851,78 @@
     document.querySelectorAll('.header-actions [onclick*="linkExcel"], #syncStatus, #btnResume').forEach(e => e.style.setProperty('display', 'none', 'important'));
   });
 
+
+  // ==================== BOÎTE DE RANGEMENT ====================
+  const BOX_SW = [2, 3, 4, 5, 6, 8, 10, 12, 14];
+  let boxM = null, boxSel = -1;
+  function boxModel() {
+    const usedF = getUsedFunctionalMap(), ex = {};
+    decks.forEach(d => { if (!d.active) return; d.cards.forEach(it => { const c = findCardInCollection(it.set, it.id, it.name); if (c) { const k = c.set + '|' + c.id; ex[k] = (ex[k] || 0) + (it.count || 0); } }); });
+    const byF = {}, cons = {};
+    collection.forEach(c => { if (/Token/.test(c.type || '')) return; (byF[getCardFunctionalKey(c)] = byF[getCardFunctionalKey(c)] || []).push(c); });
+    const rk = x => { const i = KNOWN_SETS.indexOf(x); return i < 0 ? 99 : i; };
+    Object.entries(byF).forEach(([fk, vs]) => {          // les exemplaires des decks sont retirés de la version indiquée dans le deck, puis des autres éditions
+      let U = usedF[fk] || 0; vs.sort((a, b) => rk(a.set) - rk(b.set));
+      vs.forEach(v => { const t = Math.max(0, Math.min(getCardTotal(v), ex[v.set + '|' + v.id] || 0, U)); cons[v.set + '|' + v.id] = t; U -= t; });
+      vs.forEach(v => { if (U <= 0) return; const k = v.set + '|' + v.id, t = Math.min(getCardTotal(v) - cons[k], U); cons[k] += t; U -= t; });
+    });
+    const sets = [...new Set(collection.filter(c => !/Token/.test(c.type || '')).map(c => c.set))].sort((a, b) => rk(a) - rk(b) || a.localeCompare(b));
+    const groups = [], rows = [];
+    sets.forEach(set => {
+      const cs = collection.filter(c => c.set === set && !/Token/.test(c.type || '') && getCardTotal(c) > 0).sort((a, b) => (parseInt(a.id, 10) || 0) - (parseInt(b.id, 10) || 0) || a.id.localeCompare(b.id));
+      let pos = 0, own = 0, used = 0; const row = { set, gs: [], n: 0 };
+      cs.forEach(c => { const o = getCardTotal(c), u = cons[c.set + '|' + c.id] || 0; own += o; used += u; if (o - u > 0) { const g = { c, free: o - u, own: o, used: u, set, pos, gi: groups.length }; groups.push(g); row.gs.push(g); pos += g.free; } });
+      row.n = pos; row.own = own; row.used = used; rows.push(row);
+    });
+    return { groups, rows };
+  }
+  function renderBox() {
+    const sw = parseInt(lsGet('swu_boxzoom'), 10) || 5; document.getElementById('boxZ').textContent = sw + 'px';
+    const mode = document.getElementById('boxColor').value;
+    boxM = boxModel(); boxSel = -1; document.getElementById('boxInfo').classList.remove('on');
+    document.getElementById('boxRows').innerHTML = boxM.rows.map(r => {
+      let last = -1;
+      const cells = r.gs.map(g => {
+        const num = parseInt(g.c.id, 10) || 0, b = Math.floor(num / 25), tick = b !== last ? ` data-t="${g.c.id}"` : ''; last = b;
+        const as = g.c.aspects || [], cls = `p1-${as[0] || 'none'} p2-${as[1] || as[0] || 'none'} r-${g.c.rarity}`;
+        let h = ''; for (let k = 0; k < g.free; k++) h += `<i class="${cls}${k ? '' : ' f'}" data-g="${g.gi}" data-k="${k}"${k ? '' : tick}></i>`;
+        return h;
+      }).join('');
+      return `<div class="bx-set"><h3>${r.set} <small>${r.n} carte${r.n > 1 ? 's' : ''} en boîte · ${r.used} dans les decks · ${r.own} possédées</small></h3><div class="bx-scroll"><div class="bx-strip bx-${mode}" style="--sw:${sw}px" data-set="${r.set}">${cells || '<span class="help">Aucune carte libre dans ce set.</span>'}</div></div></div>`;
+    }).join('');
+    boxSearch();
+  }
+  function boxZoom(d) {
+    const cur = parseInt(lsGet('swu_boxzoom'), 10) || 5; let i = BOX_SW.indexOf(cur); if (i < 0) i = 3;
+    i = Math.max(0, Math.min(BOX_SW.length - 1, i + d)); lsSet('swu_boxzoom', String(BOX_SW[i]));
+    document.getElementById('boxZ').textContent = BOX_SW[i] + 'px'; document.querySelectorAll('.bx-strip').forEach(e => e.style.setProperty('--sw', BOX_SW[i] + 'px'));
+  }
+  function boxSearch() {
+    document.querySelectorAll('.bx-strip i.hit').forEach(e => e.classList.remove('hit'));
+    const q = plain(document.getElementById('boxSearch').value).trim(), msg = document.getElementById('boxSearchMsg');
+    if (!q || !boxM) { msg.textContent = ''; return; }
+    const words = q.split(/\s+/), gs = boxM.groups.filter(g => { const h = plain(`${g.c.name} ${g.set}-${g.c.id} ${g.c.id}`); return words.every(w => h.includes(w)); });
+    if (!gs.length) {
+      const inColl = collection.filter(c => getCardTotal(c) > 0 && words.every(w => plain(`${c.name} ${c.set}-${c.id}`).includes(w)));
+      msg.textContent = inColl.length ? `Trouvée dans ta collection (${inColl.slice(0, 3).map(c => c.name + ' ' + c.set + '-' + c.id).join(', ')}) mais tous les exemplaires sont dans des decks montés.` : 'Aucune carte trouvée en boîte.'; return;
+    }
+    gs.forEach(g => document.querySelectorAll(`.bx-strip i[data-g="${g.gi}"]`).forEach(e => e.classList.add('hit')));
+    msg.textContent = `${gs.length} carte${gs.length > 1 ? 's' : ''} en boîte : ${gs.slice(0, 4).map(g => `${g.c.name} (${g.set}, position ${g.pos + 1})`).join(' · ')}${gs.length > 4 ? '…' : ''}`;
+    const first = document.querySelector(`.bx-strip i[data-g="${gs[0].gi}"]`);
+    if (first) { const sc = first.closest('.bx-scroll'); sc.scrollLeft = Math.max(0, first.offsetLeft - sc.clientWidth / 2); if (gs.length === 1) first.closest('.bx-set').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  }
+  document.addEventListener('click', e => {
+    const el = e.target.closest && e.target.closest('.bx-strip i'); if (!el || !boxM) return;
+    const g = boxM.groups[parseInt(el.dataset.g, 10)]; if (!g) return;
+    document.querySelectorAll('.bx-strip i.sel').forEach(x => x.classList.remove('sel'));
+    document.querySelectorAll(`.bx-strip i[data-g="${g.gi}"]`).forEach(x => x.classList.add('sel'));
+    const k = parseInt(el.dataset.k, 10) || 0, row = boxM.rows.find(r => r.set === g.set), c = g.c;
+    const box = document.getElementById('boxInfo');
+    box.innerHTML = `<img src="${cardImgUrl(c.set, c.id)}" alt="" data-card="${c.set}|${c.id}" onerror="this.style.display='none'"><div style="flex:1"><b>${escapeEditorValue(c.name)}</b> <small>${c.set}-${c.id}</small>
+      <div>Position dans la rangée ${c.set} : <b>${g.pos + k + 1}</b> sur ${row.n}${g.free > 1 ? ` <small>(exemplaires ${g.pos + 1} à ${g.pos + g.free})</small>` : ''}</div>
+      <small>${g.free} en boîte · ${g.used ? g.used + ' dans les decks · ' : ''}${g.own} possédée${g.own > 1 ? 's' : ''} dans ce set</small></div><button onclick="document.getElementById('boxInfo').classList.remove('on')" aria-label="Fermer">✕</button>`;
+    box.classList.add('on');
+  });
   function renderAll() {
     // On ne recalcule que l'onglet affiché
     if (document.getElementById('view-collection').classList.contains('active')) {
@@ -2837,6 +2935,7 @@
     if (document.getElementById('view-game').classList.contains('active')) renderGameTab();
     if (document.getElementById('view-tournoi').classList.contains('active')) renderTournoi();
     if (document.getElementById('view-gstats').classList.contains('active')) renderGStats();
+    if (document.getElementById('view-box').classList.contains('active')) renderBox();
   }
   function renderGStats() {
     renderMatches(); renderMatrix();
@@ -2952,13 +3051,16 @@
     if (g) bld.cards.push({ zone, set: g.rep.set, id: g.rep.id, name: g.rep.name, count: 1 });
     bTouch(); bUI.pick = null; bUI.q = ''; bUI.page = 48; renderBuilder(true);
   }
+  // Exceptions à la limite de 3 exemplaires (texte de la carte : « A deck can have up to N copies of this card »)
+  const COPY_LIMITS = { 'swarming vulture droid': 15 };
+  const bMax = card => COPY_LIMITS[String((card && card.name) || '').toLowerCase().trim()] || 3;
   function bDelta(gid, delta, zone) {
     const g = bGroups().list[gid]; if (!g) return;
     zone = zone || (bUI.side ? 'Sideboard' : 'Main');
     if (g.type === 'Leader' || g.type === 'Base') { bSetUnique(g.type, g); return; }
     const { m } = bDeckMap(), e = m.get(g.key) || { main: 0, side: 0, items: [] };
     if (delta > 0) {
-      if (e.main + e.side >= 3) { showToast('⚠️ 3 exemplaires maximum par carte (deck + réserve).'); return; }
+      if (e.main + e.side >= bMax(g.rep)) { showToast(`⚠️ ${bMax(g.rep)} exemplaires maximum pour cette carte (deck + réserve).`); return; }
       bPush();
       const cnt = v => bld.cards.filter(c => c.set === v.set && c.id === v.id).reduce((s, c) => s + c.count, 0);
       const versions = [...e.items.map(it => findCardInCollection(it.set, it.id, it.name)).filter(Boolean), ...g.versions, g.rep];
@@ -3178,7 +3280,7 @@
     let main = 0, side = 0, over = 0, off = 0, penSum = 0, missing = 0, cost = 0, unk = 0;
     m.forEach(e => {
       main += e.main; side += e.side;
-      if (e.main + e.side > 3) over++;
+      if (e.main + e.side > bMax(e.g.rep)) over++;
       const pn = bPen(e.g.rep, ic); if (pn) { off += e.main; penSum += 2 * pn * e.main; }
       const need = e.main + e.side, free = Math.max(0, e.g.owned - (used[e.g.key] || 0));
       if (need > free) { missing += need - free; const p = cardPrice({ set: e.g.rep.set, id: e.g.rep.id, name: e.g.rep.name }); if (p === null) unk += need - free; else cost += p * (need - free); }
@@ -3188,7 +3290,7 @@
     if (uc.names.length) { const n = uc.main + uc.side; out.push([null, `${n} carte${n > 1 ? 's' : ''} absente${n > 1 ? 's' : ''} de ta collection (${uc.names.slice(0, 3).join(', ')}${uc.names.length > 3 ? '…' : ''}) : sans données de coût ni d'aspect`]); }
     out.push([main >= 50, `${main}/50 cartes (minimum)`]);
     out.push([side <= 10, `Réserve ${side}/10`]);
-    if (over) out.push([false, 'Plus de 3 exemplaires']);
+    if (over) out.push([false, 'Trop d\'exemplaires d\'une carte']);
     if (off) out.push([null, `${off} carte${off > 1 ? 's' : ''} hors aspects (+${penSum} de coût au total)`]);
     Object.assign(stat, { main, side, missing, cost, unk });
     return out;
@@ -3235,7 +3337,7 @@
     const rowHtml = (e, side) => {
       const g = e.g, cc = g.rep, n = side ? e.side : e.main, free = Math.max(0, g.owned - (used[g.key] || 0)), need = e.main + e.side;
       return `<div class="dr" data-g="${g.id}"><img loading="lazy" src="${cardImgUrl(cc.set, cc.id)}" alt="" onerror="this.style.visibility='hidden'" onclick="showCard('${cc.set}','${cc.id}')"><div class="dr-i"><b>${escapeEditorValue(cc.name)}</b><small>${bCostTag(cc)} ${bDots(cc)}${need > free ? ` <span class="miss">manque ${need - free}</span>` : ''}</small></div>
-        <button class="dr-mv" onclick="bMoveSide(${g.id},${!side})" title="${side ? 'Remettre dans le deck' : 'Mettre en réserve'}" aria-label="Déplacer">${side ? '⬆' : '⬇'}</button>
+        ${side ? `<button class="dr-mv" onclick="bMoveSide(${g.id},false)" title="Remettre dans le deck" aria-label="Remettre dans le deck">⬆</button>` : ''}
         <div class="bt-ctl small"><button onclick="bDelta(${g.id},-1,'${side ? 'Sideboard' : 'Main'}')" aria-label="Retirer">−</button><b>${n}</b><button class="p" onclick="bDelta(${g.id},1,'${side ? 'Sideboard' : 'Main'}')" aria-label="Ajouter">＋</button></div></div>`;
     };
     const entries = [...m.values()], mainE = entries.filter(e => e.main), sideE = entries.filter(e => e.side);
