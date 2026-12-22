@@ -1200,7 +1200,7 @@
   <div class="brand">
     <img id="brandLogo" src="images/logo.png" alt="" onerror="this.remove()">
     <h1>SWU Manager</h1>
-    <span class="badge">Collection & Decks · v113</span>
+    <span class="badge">Collection & Decks · v115</span>
     <button id="menuToggle" class="menu-toggle" onclick="document.querySelector('header').classList.toggle('open')" aria-label="Menu des données">⚙️ Données</button>
   </div>
   <div class="header-actions" id="headerActions">
@@ -4516,7 +4516,7 @@
         const deck = tDeck(realOf(u)), leader = tLeaderItem(deck), base = deckBase(deck);
         return { seat, deckUid: realOf(u), teamUid: master ? u : undefined, deck: deck.name, leader: leader ? leader.name : '', base: base.name, color: base.color, hp: base.hp, damage: 0, kill: document.getElementById('gameKill' + (seat + 1)).value, owner: tName(seat) };
       });
-      lastLeft[0] = lastLeft[1] = null; game = { players, start: Date.now(), initiative: chooser, tour: { id: m.id, no: m.games.length + 1 } };
+      lastLeft[0] = lastLeft[1] = null; game = { players, start: Date.now(), initiative: chooser, tour: { id: m.id, no: m.games.length + 1, tid: tour.id } };
       saveGame(); renderTournoiIfActive(); openBoard();
     };
     const names = [tName(0), tName(1)];
@@ -4709,8 +4709,9 @@
   }
   function tourDeleteHist(id) {
     if (!confirm('Supprimer ce tournoi de l\'historique ?')) return;
+    migrateTourIds();
     tourHist = tourHist.filter(t => t.id !== id); saveHist();
-    matches = matches.filter(m => m.tour !== id); saveMatches();     // ses manches disparaissent aussi de l'historique des parties
+    matches = matches.filter(m => m.tourId !== id); saveMatches();     // ses manches disparaissent aussi de l'historique des parties
     renderTournoi(); renderMatches(); renderMatrix();
   }
 
@@ -4883,15 +4884,35 @@
 
   // ==================== ÉVÉNEMENTS, CLASSEMENT ELO, TROPHÉES ====================
   // Toutes les manches (parties libres + tournois, importés compris) sont rejouées dans l'ordre chronologique à partir de 1500 points.
+  // Anciennes manches de tournoi (sans id de tournoi) : rattachées au tournoi dont la période (début = id du tournoi, fin = archivage) contient leur date.
+  function migrateTourIds() {
+    const wins = [];
+    tourHist.forEach(t => { const x = /^t_(\d+)$/.exec(t.id || ''); if (x) wins.push({ id: t.id, start: +x[1], end: t.date || Infinity, t }); });
+    if (tour && tour.id && !tourHist.some(t => t.id === tour.id)) { const x = /^t_(\d+)$/.exec(tour.id); if (x) wins.push({ id: tour.id, start: +x[1], end: Infinity }); }
+    if (!wins.length) return;
+    let ch = 0;
+    matches.forEach(m => {
+      if (m.tourId || !m.players || !m.players[0] || !m.players[0].owner) return;
+      const w = wins.find(w => m.date >= w.start && m.date <= w.end && (!w.t || w.t.master || (() => { const n = new Set(Object.values(w.t.decks).map(d => d.deck)); return m.players.every(p => n.has(p.deck)); })()));
+      if (w) { m.tourId = w.id; ch++; }
+    });
+    if (ch) saveMatches();
+  }
   function gameEvents() {
+    migrateTourIds();
     const ev = [];
     const asp = p => (p.deckUid && tDeck(p.deckUid)) ? tLeaderAspect(p.deckUid) : null, sd = x => x === 0 || x === 1 ? x : null;
-    matches.filter(m => !isTourMatch(m)).forEach(m => {
+    // Chaque manche compte dès qu'elle est jouée, y compris en plein tournoi (manches enregistrées avec l'id du tournoi).
+    // L'historique des tournois ne sert que pour ceux dont les manches ne sont plus toutes dans l'historique des parties (anciens tournois, imports).
+    const cnt = {}, hist = new Map(tourHist.map(t => [t.id, t]));
+    matches.forEach(m => { if (m.tourId) cnt[m.tourId] = (cnt[m.tourId] || 0) + 1; });
+    const full = t => cnt[t.id] > 0 && cnt[t.id] >= t.matches.reduce((n, mm) => n + mm.games.length, 0);
+    matches.filter(m => m.tourId ? (!hist.has(m.tourId) || full(hist.get(m.tourId))) : !isTourMatch(m)).forEach(m => {
       const p = m.players[0], q = m.players[1];
       if (!p || !q || p.deck === q.deck || (m.winner !== 0 && m.winner !== 1)) return;
-      ev.push({ sa: sd(p.seat), sb: sd(q.seat), asA: asp(p), asB: asp(q), t: m.date || 0, a: p.deck, b: q.deck, win: m.winner === 0 ? 'a' : 'b', src: 'libre', min: m.minutes, hpA: p.hp || 30, hpB: q.hp || 30, dA: p.damage, dB: q.damage });
+      ev.push({ sa: sd(p.seat), sb: sd(q.seat), asA: asp(p), asB: asp(q), t: m.date || 0, a: p.deck, b: q.deck, win: m.winner === 0 ? 'a' : 'b', src: m.tourId ? 'tournoi' : 'libre', min: m.minutes, hpA: p.hp || 30, hpB: q.hp || 30, dA: p.damage, dB: q.damage });
     });
-    tourHist.forEach(t => t.matches.forEach(mm => {
+    tourHist.forEach(t => full(t) || t.matches.forEach(mm => {
       const A = t.decks[mm.a], B = t.decks[mm.b];
       if (!A || !B || A.deck === B.deck) return;
       const seatOf = (u, I) => mm.seats && sd(mm.seats[u]) !== null ? mm.seats[u] : sd(I.seat);
@@ -5252,9 +5273,10 @@
   }
   function tourReset() {
     if (!confirm('Supprimer ce tournoi et recommencer ?')) return;
+    migrateTourIds();
     const oldId = tour.id;
     tour = defaultTour(); saveTour();
-    if (oldId && !tourHist.some(t => t.id === oldId)) { matches = matches.filter(m => m.tour !== oldId); saveMatches(); }   // manches d'un tournoi jamais archivé
+    if (oldId && !tourHist.some(t => t.id === oldId)) { matches = matches.filter(m => m.tourId !== oldId); saveMatches(); }   // manches d'un tournoi jamais archivé
     renderTournoi(); renderMatches(); renderMatrix();
   }
   function tourRedraw() {
@@ -5897,7 +5919,7 @@
     hpLog();
     matches.push({
       id: 'm_' + Date.now(), date: Date.now(), minutes: Math.round((Date.now() - game.start) / 60000),
-      winner, players: game.players, tour: game.tour ? game.tour.id : undefined, log: game.log || undefined
+      winner, players: game.players, tour: game.tour ? game.tour.id : undefined, tourId: game.tour ? game.tour.tid : undefined, log: game.log || undefined
     });
     saveMatches();
     const g = game, name = g.players[winner].deck, killChoice = g.players[winner].kill || undefined, loser = pendingDefeat.loser;
@@ -5983,7 +6005,7 @@
     if (!confirm('Supprimer ce match ?')) return;
     const m = matches.find(x => x.id === id);
     if (m && m.tour) {                                  // manche d'un tournoi : on la retire aussi de l'historique des tournois, d'où viennent les stats
-      const t = tourHist.find(x => x.id === m.tour), win = m.players[m.winner] && m.players[m.winner].deck;
+      const t = tourHist.find(x => x.id === (m.tourId || m.tour)), win = m.players[m.winner] && m.players[m.winner].deck;
       if (t) {
         for (let k = t.matches.length - 1; k >= 0; k--) {
           const mm = t.matches[k], A = t.decks[mm.a], B = t.decks[mm.b];
